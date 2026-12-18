@@ -1,0 +1,481 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <!--Setting-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <meta http-equiv="Cache-Control" content="no-siteapp">
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="format-detection" content="telephone=no,email=no,adress=no">
+    <meta name="browsermode" content="application">
+    <meta name="screen-orientation" content="portrait">
+    <link rel="dns-prefetch" href="http://wumingli.github.io">
+    <!--SEO-->
+
+
+
+<meta name="robots" content="all" />
+<meta name="google" content="all" />
+<meta name="googlebot" content="all" />
+<meta name="verify" content="all" />
+    <!--Title-->
+
+
+<title>别再猜 max-height 了：用 interpolate-size 和 calc-size 原生过渡到 height auto | 武明礼个人博客</title>
+
+
+    <link rel="alternate" href="/atom.xml" title="武明礼个人博客" type="application/atom+xml">
+
+
+    <link rel="icon" href="/favicon.ico">
+
+    
+
+
+
+
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/default.min.css?rev=9.12.0">
+
+
+<link rel="stylesheet" href="//cdn.bootcss.com/bootstrap/3.3.4/css/bootstrap.min.css?rev=3.3.4">
+<link rel="stylesheet" href="//cdn.bootcss.com/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="/css/style.css?rev=@@hash">
+
+
+
+
+    
+    <div class="hide">
+    <script src="https://s4.cnzz.com/z_stat.php?id=1261768793&web_id=1263868967" language="JavaScript"></script>
+    </div>
+
+
+
+    
+    
+</head>
+
+
+<!--[if lte IE 8]>
+<style>
+    html{ font-size: 1em }
+</style>
+<![endif]-->
+<!--[if lte IE 9]>
+<div style="ie">你使用的浏览器版本过低，为了你更好的阅读体验，请更新浏览器的版本或者使用其他现代浏览器，比如Chrome、Firefox、Safari等。</div>
+<![endif]-->
+
+<body>
+    <header class="main-header">
+    <div class="main-header-box">
+        <a class="header-avatar" href="/" title="">
+            <img src="/img/avatar.jpg" alt="logo头像">
+        </a>
+        <div class="branding">
+        	<!--<h2 class="text-hide">Snippet主题,从未如此简单有趣</h2>-->
+            
+                 <img src="/img/branding.png" alt="Snippet 博客主题">  
+             
+    	</div>
+    </div>
+</header>
+    <nav class="main-navigation">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="navbar-header"><span class="nav-toggle-button collapsed" data-toggle="collapse" data-target="#main-menu" id="mnav">
+                    <span class="sr-only">Toggle navigation</span>
+                    <i class="fa fa-bars"></i>
+                    </span>
+                </div>
+                <div class="collapse navbar-collapse" id="main-menu">
+                    <ul class="menu">
+                        
+                            <li role="presentation"><a href="/"><i class="fa fa-fw "></i>首页</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/front-article/"><i class="fa fa-fw "></i>前端</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/css/"><i class="fa fa-fw "></i>样式</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/react/"><i class="fa fa-fw "></i>Reactjs</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/personal/"><i class="fa fa-fw "></i>关于</a>
+                            </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+    <section class="content-wrap">
+        <div class="container">
+            <div class="row">
+                <main class="col-md-8 main-content m-post">
+                    <p id="process"></p>
+<article class="post">
+    <div class="post-head">
+        <h1 id="别再猜 max-height 了：用 interpolate-size 和 calc-size 原生过渡到 height auto">
+            
+            别再猜 max-height 了：用 interpolate-size 和 calc-size 原生过渡到 height auto
+            
+        </h1>
+        <div class="post-meta">
+    
+    
+    <span class="categories-meta fa-wrap">
+        <i class="fa fa-folder-open-o"></i>
+        <span>front article</span>
+    </span>
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-tags"></i>
+        <span class="tags-meta">
+            
+            前端  CSS  Web-Animation
+            
+        </span>
+    </span>
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-clock-o"></i>
+        <span class="date-meta">2026/12/18</span>
+    </span>
+</div>
+
+            
+            
+    </div>
+    
+    <div class="post-body">
+        <h2 id="引言"><a href="#引言" class="headerlink" title="引言"></a>引言</h2>
+<p>「展开高度从 0 到 auto 加个 transition」是前端日常需求里的常客，也是 CSS 里最经典的「做不到」之一。原因很直白：<code>height: auto</code> 不是长度值，浏览器在过渡开始前不知道终点是多少，于是只能直接跳变。</p>
+<p>这些年大家摸索出的解法，各带一身毛病：</p>
+<ul>
+<li><strong><code>max-height</code> 猜一个大值</strong>：从 0 过渡到 999px，实际内容只有 80px 时，前面九成时间肉眼看不到动画，后面像慢动作拖尾；猜小了直接裁切。</li>
+<li><strong>JS 测 <code>scrollHeight</code></strong>：先设 <code>height: 0</code>，再读 <code>scrollHeight</code> 写回像素值，结束再设回 <code>auto</code>。每次展开都强制同步布局，还要处理连续点击、窗口 resize、字体加载后的高度变化。</li>
+<li><strong><code>grid-template-rows: 0fr → 1fr</code></strong>：纯 CSS，目前最实用的方案，但需要额外包一层 <code>overflow: hidden</code> 的网格项，而且 <code>1fr</code> 的中间态是「按剩余空间分配」，不是内容的真实高度，做百分比或 <code>calc()</code> 派生时有局限。</li>
+</ul>
+<p>Chromium 129 之后，标准层给出了第四个答案：<code>interpolate-size</code> 与 <code>calc-size()</code>。Chrome 129 起默认启用，不需要任何实验 flag。</p>
+<h2 id="一、interpolate-size：让内在关键字参与插值"><a href="#一、interpolate-size：让内在关键字参与插值" class="headerlink" title="一、interpolate-size：让内在关键字参与插值"></a>一、interpolate-size：让内在关键字参与插值</h2>
+<p><code>interpolate-size</code> 是一个<strong>继承属性</strong>，默认值 <code>numeric-only</code>——关键字不能参与动画本来就是默认行为。规范没有默认打开它，是因为大量旧样式表都假定「auto 不可动画」，贸然开启不向后兼容。</p>
+<pre><code class="lang-css">:root {
+  interpolate-size: allow-keywords;
+}
+
+.panel {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.3s ease;
+}
+
+.panel.is-open {
+  height: auto;
+}
+</code></pre>
+<p>开启之后，长度值与内在尺寸关键字之间就能插值。目前支持的关键字有 <code>auto</code>、<code>min-content</code>、<code>max-content</code>、<code>fit-content</code>，以及 <code>flex-basis</code> 上的 <code>content</code>。</p>
+<p>几个容易踩的点：</p>
+<ol>
+<li><strong>它只负责「放行」，不负责动画。</strong> 没有 <code>transition</code>，<code>height: 0 → auto</code> 照样瞬变。</li>
+<li><strong>必须是「长度/百分比 ↔ 关键字」</strong>，两个关键字之间（如 <code>auto ↔ max-content</code>）不支持插值。</li>
+<li><strong>它本身不可动画</strong>，别写 <code>transition: interpolate-size</code>。</li>
+<li><strong>作用范围要克制。</strong> 挂在 <code>:root</code> 上最省事，但会改变全文档所有涉及内在尺寸的过渡；只给某个折叠组件用，就挂在它的父容器上：</li>
+</ol>
+<pre><code class="lang-css">.accordion {
+  interpolate-size: allow-keywords;
+}
+</code></pre>
+<p>它是可继承的，常规的 <code>display: flex</code> / <code>grid</code> 容器不会打断继承链，但中间某层如果覆盖回 <code>numeric-only</code>，下面的元素就失效了。</p>
+<p>一个实际例子：横向标签栏悬停时从固定宽度过渡到 <code>max-content</code>：</p>
+<pre><code class="lang-css">nav a {
+  width: 80px;
+  overflow-x: clip;
+  transition: width 0.35s ease;
+}
+nav a:hover,
+nav a:focus-visible {
+  width: max-content;
+}
+</code></pre>
+<p>前提仍然是在 <code>:root</code> 或 <code>nav</code> 上声明了 <code>interpolate-size: allow-keywords</code>。</p>
+<h2 id="二、calc-size()：在内在尺寸上做算术"><a href="#二、calc-size()：在内在尺寸上做算术" class="headerlink" title="二、calc-size()：在内在尺寸上做算术"></a>二、calc-size()：在内在尺寸上做算术</h2>
+<p>很多场景不是「0 到 auto」，而是「auto 再加一点」——比如展开后要留出 <code>2rem</code> 的底部间距。<code>calc()</code> 不允许 <code>auto</code> 出现在表达式里，于是有了 <code>calc-size()</code>：</p>
+<pre><code class="lang-css">.panel.is-open {
+  height: calc-size(auto, size + 2rem);
+}
+</code></pre>
+<p>第一个参数是基准（可以是 <code>auto</code>、<code>min-content</code>、<code>max-content</code>、<code>fit-content</code>，也可以是具体长度），第二个参数里的 <code>size</code> 代表计算出的基准值。（规范另有一个 <code>any</code> 关键字，用于表达与基准无关的运算，日常很少用到。）</p>
+<p><code>calc-size()</code> 有两个值得记住的特性：</p>
+<ul>
+<li><strong>返回值自带插值能力</strong>：属性值里出现 <code>calc-size()</code> 时，浏览器会自动对该部分应用 <code>allow-keywords</code> 语义，所以哪怕祖先没开 <code>interpolate-size</code>，<code>calc-size(auto, size + 2rem)</code> 也能参与过渡。只想对单个属性启用时，它比全局开关更精准。</li>
+<li><strong>不能嵌套</strong>：<code>calc-size(calc-size(auto, size + 1rem), ...)</code> 这种写法不合法。</li>
+</ul>
+<h2 id="三、和-display-一起过渡：@starting-style-与-allow-discrete"><a href="#三、和-display-一起过渡：@starting-style-与-allow-discrete" class="headerlink" title="三、和-display-一起过渡：@starting-style-与-allow-discrete"></a>三、和 display 一起过渡：@starting-style 与 allow-discrete</h2>
+<p>高度能过渡之后，<code>&lt;details&gt;</code>、<code>&lt;dialog&gt;</code>、Popover 这类「从 <code>display: none</code> 到显示」的元素还差一步：<code>display</code> 是离散属性，默认不参与过渡。要让它动起来需要两把钥匙：</p>
+<ul>
+<li><code>transition-behavior: allow-discrete</code>：让离散属性在过渡期间保持旧状态；</li>
+<li><code>@starting-style</code>：提供「进入前」的初始样式，否则首次显示时浏览器没有上一帧可供过渡。</li>
+</ul>
+<p>Chrome 131+ 支持 <code>::details-content</code> 伪元素，可以直接给 <code>&lt;details&gt;</code> 的内容做高度动画：</p>
+<pre><code class="lang-css">:root {
+  interpolate-size: allow-keywords;
+}
+
+details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.3s ease,
+    content-visibility 0.3s allow-discrete;
+}
+
+details[open]::details-content {
+  block-size: auto;
+}
+</code></pre>
+<p><code>&lt;details&gt;</code> 切换时，浏览器会在 <code>content-visibility: hidden</code> 与 <code>visible</code> 之间切换；把它加入过渡并标记 <code>allow-discrete</code>，内容就会在整段高度动画期间保持可见，动画结束后再隐藏。旧浏览器不认识 <code>::details-content</code>，这条规则被忽略，<code>&lt;details&gt;</code> 退回原生行为，功能不受影响——是干净的渐进增强。</p>
+<p><code>&lt;dialog&gt;</code> 的入场过渡用 <code>@starting-style</code> 这样写：</p>
+<pre><code class="lang-css">dialog {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+}
+
+dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+</code></pre>
+<p><code>overlay</code> 属性必须和 <code>display</code> 一起过渡，否则关闭时 <code>allow-discrete</code> 会让顶层的 dialog 一直留在 top layer 上，挡住页面点击。</p>
+<h2 id="四、兼容性与降级：现在该怎么落地"><a href="#四、兼容性与降级：现在该怎么落地" class="headerlink" title="四、兼容性与降级：现在该怎么落地"></a>四、兼容性与降级：现在该怎么落地</h2>
+<p>现实是：截至 2026 年 12 月，<code>interpolate-size</code> 与 <code>calc-size()</code> 仍然只有 Chromium 129+（Chrome、Edge、Opera、Samsung Internet 等）支持，<strong>Safari 和 Firefox 都还没实现</strong>。所以它目前不是「替代旧方案」，而是「叠加在旧方案上的增强」。</p>
+<p>推荐三层策略：</p>
+<ol>
+<li><strong>基线</strong>：继续用 <code>grid-template-rows: 0fr → 1fr</code>，兼容性最好（Chrome 107+、Safari 16+、Firefox 66+）。</li>
+</ol>
+<pre><code class="lang-css">.collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.collapse.is-open {
+  grid-template-rows: 1fr;
+}
+
+.collapse &gt; .collapse-inner {
+  overflow: hidden;
+}
+</code></pre>
+<ol>
+<li><strong>增强</strong>：用 <code>@supports</code> 检测，让 Chromium 走真实高度，其他浏览器留在 grid 方案：</li>
+</ol>
+<pre><code class="lang-css">@supports (interpolate-size: allow-keywords) {
+  .collapse {
+    display: block;
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.3s ease;
+  }
+
+  .collapse.is-open {
+    block-size: auto;
+  }
+}
+</code></pre>
+<ol>
+<li><strong>注意动态内容</strong>：<code>block-size: auto</code> 的终点由浏览器实时计算，过渡期间图片加载、字体切换导致内容变高时，Chromium 会重新计算目标值，这是它比 JS 测量省心的地方。但如果内容里有脱离文档流的绝对定位元素，<code>auto</code> 高度本来就不计入它们，那是布局问题，不是动画问题。</li>
+</ol>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2>
+<p><code>interpolate-size</code> 解决的是一个语义问题——承认 <code>auto</code> 是可以被插值的尺寸；<code>calc-size()</code> 补齐了在内在尺寸上做运算的表达能力；<code>@starting-style</code> 和 <code>allow-discrete</code> 则打通了 <code>display</code> 这一关。三者合起来，把过去必须用 JS 或 hack 才能做的展开、收起、抽屉入场，变成了一段声明式 CSS。</p>
+<p>我的建议是：现阶段把它当增强特性用，基线仍用 grid 方案，不要为了少一层包裹就把 Safari 和 Firefox 用户丢掉。等两家浏览器跟上之后，<code>max-height</code> hack 大概才能真正退休。</p>
+
+    </div>
+
+    <div class="post-footer">   
+        <div>
+            
+                转载声明: 商业转载请联系作者获得授权,非商业转载请注明出处 © Wumingli
+            
+        </div>
+        <div>
+            
+                License: <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" target="_blank">
+知识共享署名-非商业性使用-禁止演绎 3.0 未本地化版本许可协议（CC BY-NC-ND 3.0）
+</a>
+            
+        </div>  
+    </div>
+</article>
+
+<div class="article-nav prev-next-wrap clearfix">
+    <a href="/2026/12/18/ai-four-states-lawsuit-frontier-ai-1218/" class="next-post btn btn-default">下一篇<i class="fa fa-angle-right fa-fw"></i></a>
+</div>
+                </main>
+                
+    <aside class="col-md-4 sidebar">
+        
+        
+    <div class="widget notification">
+        <h3 class="title">网站公告</h3>
+        <div>
+            <p>主题Snippet v1.1.0版本已经上线！欢迎更新~ <br/>
+主题下载：<a href="https://github.com/shenliyang/hexo-theme-snippet" title="fork me" target="_blank">Snippet主题</a> <br/>
+<hr/>接受贡献，包括不限于提交问题与需求，修复代码。欢迎Pull Request。<br/>支持主题：<a href="https://github.com/shenliyang/hexo-theme-snippet/stargazers">Star一下</a>
+</p>
+        </div>
+    </div>
+
+        
+        
+    <div class="widget">
+      <h3 class="title">社交</h3> 
+        <div class="content social">
+            
+	            <a href="//wumingli.github.io" rel="external nofollow" title="Github" target="_blank">
+			    	<i class="git fa fa-git"></i>
+			    </a>
+            
+	            <a href="mailto:17978611@qq.com" rel="external nofollow" title="邮箱" target="_blank">
+			    	<i class="envelope-o fa fa-envelope-o"></i>
+			    </a>
+            
+	            <a href="/" rel="external nofollow" title="联系QQ" target="_blank">
+			    	<i class="qq fa fa-qq"></i>
+			    </a>
+            
+	            <a href="//weibo.com/wumingli" rel="external nofollow" title="微博" target="_blank">
+			    	<i class="weibo fa fa-weibo"></i>
+			    </a>
+            
+	            <a href="/" rel="external nofollow" title="QQ群" target="_blank">
+			    	<i class="users fa fa-users"></i>
+			    </a>
+            
+	            <a href="/atom.xml" rel="external nofollow" title="RSS" target="_blank">
+			    	<i class="feed fa fa-feed"></i>
+			    </a>
+            
+        </div>
+    </div>
+
+
+        
+        
+    <div class="widget">
+        <h3 class="title">Categories</h3>
+        <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/css/"><i class="fa" aria-hidden="true">css</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/front-article/"><i class="fa" aria-hidden="true">front article</i></a><span class="category-list-count">7</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/html/"><i class="fa" aria-hidden="true">html</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/javascript/"><i class="fa" aria-hidden="true">javascript</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/personal/"><i class="fa" aria-hidden="true">personal</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link current" href="/categories/前端/"><i class="fa" aria-hidden="true">前端</i></a><span class="category-list-count">3</span></li></ul>
+    </div>
+
+
+        
+        
+    <div class="widget">
+      <h3 class="title">Archives</h3>
+        <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/12/"><i class="fa" aria-hidden="true">December 2017</i></a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/06/"><i class="fa" aria-hidden="true">June 2017</i></a><span class="archive-list-count">4</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/05/"><i class="fa" aria-hidden="true">May 2017</i></a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/04/"><i class="fa" aria-hidden="true">April 2017</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/02/"><i class="fa" aria-hidden="true">February 2017</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/11/"><i class="fa" aria-hidden="true">November 2016</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/09/"><i class="fa" aria-hidden="true">September 2016</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/07/"><i class="fa" aria-hidden="true">July 2016</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/06/"><i class="fa" aria-hidden="true">June 2016</i></a><span class="archive-list-count">1</span></li></ul>
+    </div>
+
+
+        
+        
+  <div class="widget">
+    <h3 class="title">Tag Cloud</h3>
+    <div class="content tag-cloud">
+        <a href="/tags/react/" style="font-size: 10px;">react</a>
+    </div>
+  </div>
+
+
+        
+        
+    <div class="widget">
+        <h3 class="title">Friends</h3>
+        <div class="content friends-link">
+        
+            <a href="http://www.shenliyang.com" class="fa" target="_blank">个人博客</a>
+        
+        </div>
+    </div>
+
+
+        
+    </aside>
+
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+    <div class="container">
+        <div class="row">
+        </div>
+    </div>
+</footer>
+
+
+
+
+
+
+    <div class="copyright">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12"> 
+                <span>Copyright &copy; 2017
+                </span> | 
+                <span>
+                    Powered by <a href="//hexo.io" class="copyright-links" target="_blank" rel="nofollow">Hexo</a>
+                </span> | 
+                <span>
+                    Theme by <a href="//github.com/shenliyang/hexo-theme-snippet.git" class="copyright-links" target="_blank" rel="nofollow">Snippet</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+  <script src="/assets/highlight.pack.js?rev=@@hash"></script>
+  <script>
+    hljs.configure({
+      tabReplace: '  ',
+      useBR: false
+    });
+    hljs.initHighlighting(); //初始化代码高亮 
+  </script>
+
+<script src="/js/app.js?rev=@@hash"></script>
+<style>
+.code pre br {
+    display: none;
+  }
+  td.code pre {
+    padding:10px;
+    background-color:#f0f0f0;
+  }
+  td.code pre span.hljs {
+    padding: 0.075em 0
+  }
+</style>
+
+</body>
+</html>
