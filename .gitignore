@@ -4,3 +4,4 @@ db.json
 *.log
 node_modules/
 .deploy*/
+v1-5-pruned-emaonly.ckpt
