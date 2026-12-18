@@ -1,0 +1,356 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <!--Setting-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <meta http-equiv="Cache-Control" content="no-siteapp">
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="format-detection" content="telephone=no,email=no,adress=no">
+    <meta name="browsermode" content="application">
+    <meta name="screen-orientation" content="portrait">
+    <link rel="dns-prefetch" href="http://wumingli.github.io">
+    <!--SEO-->
+
+
+
+<meta name="robots" content="all" />
+<meta name="google" content="all" />
+<meta name="googlebot" content="all" />
+<meta name="verify" content="all" />
+    <!--Title-->
+
+
+<title>谷歌发布 Gemini Titanium：只对审核伙伴开放的网络安全模型 | 武明礼个人博客</title>
+
+
+    <link rel="alternate" href="/atom.xml" title="武明礼个人博客" type="application/atom+xml">
+
+
+    <link rel="icon" href="/favicon.ico">
+
+    
+
+
+
+
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/default.min.css?rev=9.12.0">
+
+
+<link rel="stylesheet" href="//cdn.bootcss.com/bootstrap/3.3.4/css/bootstrap.min.css?rev=3.3.4">
+<link rel="stylesheet" href="//cdn.bootcss.com/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="/css/style.css?rev=@@hash">
+
+
+
+
+    
+    <div class="hide">
+    <script src="https://s4.cnzz.com/z_stat.php?id=1261768793&web_id=1263868967" language="JavaScript"></script>
+    </div>
+
+
+
+    
+    
+</head>
+
+
+<!--[if lte IE 8]>
+<style>
+    html{ font-size: 1em }
+</style>
+<![endif]-->
+<!--[if lte IE 9]>
+<div style="ie">你使用的浏览器版本过低，为了你更好的阅读体验，请更新浏览器的版本或者使用其他现代浏览器，比如Chrome、Firefox、Safari等。</div>
+<![endif]-->
+
+<body>
+    <header class="main-header">
+    <div class="main-header-box">
+        <a class="header-avatar" href="/" title="">
+            <img src="/img/avatar.jpg" alt="logo头像">
+        </a>
+        <div class="branding">
+        	<!--<h2 class="text-hide">Snippet主题,从未如此简单有趣</h2>-->
+            
+                 <img src="/img/branding.png" alt="Snippet 博客主题">  
+             
+    	</div>
+    </div>
+</header>
+    <nav class="main-navigation">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="navbar-header"><span class="nav-toggle-button collapsed" data-toggle="collapse" data-target="#main-menu" id="mnav">
+                    <span class="sr-only">Toggle navigation</span>
+                    <i class="fa fa-bars"></i>
+                    </span>
+                </div>
+                <div class="collapse navbar-collapse" id="main-menu">
+                    <ul class="menu">
+                        
+                            <li role="presentation"><a href="/"><i class="fa fa-fw "></i>首页</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/front-article/"><i class="fa fa-fw "></i>前端</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/css/"><i class="fa fa-fw "></i>样式</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/react/"><i class="fa fa-fw "></i>Reactjs</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/personal/"><i class="fa fa-fw "></i>关于</a>
+                            </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+    <section class="content-wrap">
+        <div class="container">
+            <div class="row">
+                <main class="col-md-8 main-content m-post">
+                    <p id="process"></p>
+<article class="post">
+    <div class="post-head">
+        <h1 id="谷歌发布 Gemini Titanium：只对审核伙伴开放的网络安全模型">
+            
+            谷歌发布 Gemini Titanium：只对审核伙伴开放的网络安全模型
+            
+        </h1>
+        <div class="post-meta">
+    
+    
+    <span class="categories-meta fa-wrap">
+        <i class="fa fa-folder-open-o"></i>
+        <span>AI热点</span>
+    </span>
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-tags"></i>
+        <span class="tags-meta">
+            
+            AI热点  Google-DeepMind  AI-Security
+            
+        </span>
+    </span>
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-clock-o"></i>
+        <span class="date-meta">2026/12/18</span>
+    </span>
+</div>
+
+            
+            
+    </div>
+    
+    <div class="post-body">
+        <h2 id="事件概述"><a href="#事件概述" class="headerlink" title="事件概述"></a>事件概述</h2>
+<p>当地时间 12 月 16 日至 17 日，Google DeepMind 正式发布网络安全专用模型 <strong>Gemini Titanium</strong>。按谷歌官方博客的说法，这是其迄今最强的网络安全 AI 模型，能自主发现软件漏洞、验证漏洞是否可被利用，并生成修复补丁。</p>
+<p>和面向大众的 Gemini 不同，Titanium 不会向公众和普通开发者开放：直接访问仅通过谷歌网络防御计划新增的 <strong>Fairwind Beacon</strong> 层级，提供给经过额外审查的关键基础设施运营商、盟友国家政府机构与授权安全研究机构；更广泛的企业客户则通过基于该模型构建的安全产品间接使用。</p>
+<h2 id="关键事实"><a href="#关键事实" class="headerlink" title="关键事实"></a>关键事实</h2>
+<ul>
+<li><strong>时间与主体</strong>：Google DeepMind 于 12 月 16 日（美东时间）发布，北京时间 12 月 17 日见报。部分资讯站（如 ai-daily.cn）记为 12 月 17 日，属时区差异。</li>
+<li><strong>能力范围</strong>：覆盖复杂漏洞发现、漏洞利用验证、渗透测试、补丁生成、恶意软件逆向与 AI 红队等环节。</li>
+<li><strong>跑分</strong>：凤凰网科技援引官方数据，在考察漏洞利用能力的 ExploitBench PLUS 上，Titanium 得分为 63.5%，远高于 Gemini 4 Neon 的 7.7%、GPT-6.2 Astra 的 40.4% 和 Claude Mythos 5.2 的 36.5%。钛媒体称其在 SEC-bench Pro 上的 pass@1 达到 92.2%。</li>
+<li><strong>实战数据</strong>：谷歌称早期向 5 名研究人员开放 48 小时后，报告了逾 100 个零日漏洞；在 Chromium 测试中发现的已验证漏洞数量是同级别竞品的 5 倍；谷歌今年以 320 亿美元收购的安全公司 Wiz，用 Titanium 在 10 小时内找到了通用模型扫描 400 多个小时仍未发现的缺陷。需要说明的是，钛媒体指出上述零日漏洞数据来自谷歌对合作测试的公开描述，<strong>尚未经独立审计</strong>。</li>
+<li><strong>价格说法不一</strong>：凤凰网科技给出的 API 定价是每百万 Token 输入 6 美元、输出 30 美元；新浪财经转引环球市场播报的报道则称谷歌未披露定价。两处说法矛盾，需以谷歌官方后续公布为准。</li>
+<li><strong>交付路径</strong>：直接 API 仅限 Fairwind Beacon 审核伙伴；企业侧通过 Wiz 的 Red Agent（私有预览）和谷歌的漏洞修复智能体 CodeMender 等产品间接触达。</li>
+<li><strong>商业背景</strong>：谷歌于今年 3 月完成对 Wiz 的 320 亿美元收购，为其史上最大一笔收购；富国银行预计到 2031 年网络安全相关的 AI 支出将增至目前的六倍。</li>
+</ul>
+<h2 id="影响与解读"><a href="#影响与解读" class="headerlink" title="影响与解读"></a>影响与解读</h2>
+<p><strong>1. 「能力越强、开放越谨慎」被写进了产品定义。</strong> 网络安全模型天然是双刃剑——能自动找漏洞、自动写补丁，也能被用来找漏洞、写利用代码。谷歌的做法是把模型、受审伙伴、额外安全控制打包成一个封闭层级：不卖通用 API，只交付给可审计的机构，再通过 Wiz 等安全产品做商业化出口。对独立研究者和小团队来说，短期内拿不到这个能力。</p>
+<p><strong>2. 安全模型不是聊天助手，而是高权限基础设施。</strong> 钛媒体提醒企业应以隔离环境、最小权限、人工审批和可复盘日志来控制尾部风险。自动发现漏洞并自动生成补丁，一旦判断失误，影响的是生产系统本身，而不是一段文案。</p>
+<p><strong>3. 对开发者的现实影响。</strong> 漏洞挖掘、代码审计类工具会先在企业侧落地；个人开发者短期用不上 Titanium，但同类能力的「降级版」会更快出现在常规模型里——跑分表里的 Gemini 4 Neon 已经能完成基础漏洞发现。更值得关注的是定价逻辑：如果凤凰网所述 6 美元 / 30 美元每百万 Token 属实，安全类 Agent 的长流程 token 消耗会是一笔不小的成本，需要按「一次扫描能替代多少人工小时」来算账。</p>
+<p><strong>4. 行业信号。</strong> 同一天，美国四州总检察长联合起诉多家 AI 公司、媒体也报道了美国司法部系统遭 AI 辅助攻击的事件（据华尔街见闻，微软 IIS 漏洞波及 56 国 532 台服务器）。AI 安全同时被当作「防御工具」和「监管对象」推进：模型厂商用受控分发换取信任，但监管者和公众的疑虑并没有因此消失。</p>
+<h2 id="参考来源"><a href="#参考来源" class="headerlink" title="参考来源"></a>参考来源</h2>
+<ul>
+<li>Google 官方博客：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/</a></li>
+<li>凤凰网科技：<a href="https://tech.ifeng.com/c/8ysPEjhf4pg">https://tech.ifeng.com/c/8ysPEjhf4pg</a></li>
+<li>新浪财经（环球市场播报）：<a href="https://finance.sina.com.cn/stock/usstock/c/2026-12-17/doc-inkekhnn0937179.shtml">https://finance.sina.com.cn/stock/usstock/c/2026-12-17/doc-inkekhnn0937179.shtml</a></li>
+<li>钛媒体 Edge AI Daily 早报（12 月 17 日）：<a href="https://www.tmtpost.com/8243938.html">https://www.tmtpost.com/8243938.html</a></li>
+<li>华尔街见闻：<a href="https://wallstreetcn.com/articles/3788289">https://wallstreetcn.com/articles/3788289</a></li>
+<li>AI 日报（12 月 17 日）：<a href="https://ai-daily.cn/">https://ai-daily.cn/</a></li>
+</ul>
+
+    </div>
+
+    <div class="post-footer">   
+        <div>
+            
+                转载声明: 商业转载请联系作者获得授权,非商业转载请注明出处 © Wumingli
+            
+        </div>
+        <div>
+            
+                License: <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" target="_blank">
+知识共享署名-非商业性使用-禁止演绎 3.0 未本地化版本许可协议（CC BY-NC-ND 3.0）
+</a>
+            
+        </div>  
+    </div>
+</article>
+
+<div class="article-nav prev-next-wrap clearfix">
+    <a href="/2017/12/13/asnyc-react/" class="next-post btn btn-default">下一篇<i class="fa fa-angle-right fa-fw"></i></a>
+</div>
+                </main>
+                
+    <aside class="col-md-4 sidebar">
+        
+        
+    <div class="widget notification">
+        <h3 class="title">网站公告</h3>
+        <div>
+            <p>主题Snippet v1.1.0版本已经上线！欢迎更新~ <br/>
+主题下载：<a href="https://github.com/shenliyang/hexo-theme-snippet" title="fork me" target="_blank">Snippet主题</a> <br/>
+<hr/>接受贡献，包括不限于提交问题与需求，修复代码。欢迎Pull Request。<br/>支持主题：<a href="https://github.com/shenliyang/hexo-theme-snippet/stargazers">Star一下</a>
+</p>
+        </div>
+    </div>
+
+        
+        
+    <div class="widget">
+      <h3 class="title">社交</h3> 
+        <div class="content social">
+            
+	            <a href="//wumingli.github.io" rel="external nofollow" title="Github" target="_blank">
+			    	<i class="git fa fa-git"></i>
+			    </a>
+            
+	            <a href="mailto:17978611@qq.com" rel="external nofollow" title="邮箱" target="_blank">
+			    	<i class="envelope-o fa fa-envelope-o"></i>
+			    </a>
+            
+	            <a href="/" rel="external nofollow" title="联系QQ" target="_blank">
+			    	<i class="qq fa fa-qq"></i>
+			    </a>
+            
+	            <a href="//weibo.com/wumingli" rel="external nofollow" title="微博" target="_blank">
+			    	<i class="weibo fa fa-weibo"></i>
+			    </a>
+            
+	            <a href="/" rel="external nofollow" title="QQ群" target="_blank">
+			    	<i class="users fa fa-users"></i>
+			    </a>
+            
+	            <a href="/atom.xml" rel="external nofollow" title="RSS" target="_blank">
+			    	<i class="feed fa fa-feed"></i>
+			    </a>
+            
+        </div>
+    </div>
+
+
+        
+        
+    <div class="widget">
+        <h3 class="title">Categories</h3>
+        <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/css/"><i class="fa" aria-hidden="true">css</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/front-article/"><i class="fa" aria-hidden="true">front article</i></a><span class="category-list-count">7</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/html/"><i class="fa" aria-hidden="true">html</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/javascript/"><i class="fa" aria-hidden="true">javascript</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/personal/"><i class="fa" aria-hidden="true">personal</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link current" href="/categories/前端/"><i class="fa" aria-hidden="true">前端</i></a><span class="category-list-count">3</span></li></ul>
+    </div>
+
+
+        
+        
+    <div class="widget">
+      <h3 class="title">Archives</h3>
+        <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/12/"><i class="fa" aria-hidden="true">December 2017</i></a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/06/"><i class="fa" aria-hidden="true">June 2017</i></a><span class="archive-list-count">4</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/05/"><i class="fa" aria-hidden="true">May 2017</i></a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/04/"><i class="fa" aria-hidden="true">April 2017</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/02/"><i class="fa" aria-hidden="true">February 2017</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/11/"><i class="fa" aria-hidden="true">November 2016</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/09/"><i class="fa" aria-hidden="true">September 2016</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/07/"><i class="fa" aria-hidden="true">July 2016</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/06/"><i class="fa" aria-hidden="true">June 2016</i></a><span class="archive-list-count">1</span></li></ul>
+    </div>
+
+
+        
+        
+  <div class="widget">
+    <h3 class="title">Tag Cloud</h3>
+    <div class="content tag-cloud">
+        <a href="/tags/react/" style="font-size: 10px;">react</a>
+    </div>
+  </div>
+
+
+        
+        
+    <div class="widget">
+        <h3 class="title">Friends</h3>
+        <div class="content friends-link">
+        
+            <a href="http://www.shenliyang.com" class="fa" target="_blank">个人博客</a>
+        
+        </div>
+    </div>
+
+
+        
+    </aside>
+
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+    <div class="container">
+        <div class="row">
+        </div>
+    </div>
+</footer>
+
+
+
+
+
+
+    <div class="copyright">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12"> 
+                <span>Copyright &copy; 2017
+                </span> | 
+                <span>
+                    Powered by <a href="//hexo.io" class="copyright-links" target="_blank" rel="nofollow">Hexo</a>
+                </span> | 
+                <span>
+                    Theme by <a href="//github.com/shenliyang/hexo-theme-snippet.git" class="copyright-links" target="_blank" rel="nofollow">Snippet</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+  <script src="/assets/highlight.pack.js?rev=@@hash"></script>
+  <script>
+    hljs.configure({
+      tabReplace: '  ',
+      useBR: false
+    });
+    hljs.initHighlighting(); //初始化代码高亮 
+  </script>
+
+<script src="/js/app.js?rev=@@hash"></script>
+<style>
+.code pre br {
+    display: none;
+  }
+  td.code pre {
+    padding:10px;
+    background-color:#f0f0f0;
+  }
+  td.code pre span.hljs {
+    padding: 0.075em 0
+  }
+</style>
+
+</body>
+</html>
