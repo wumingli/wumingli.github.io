@@ -5,3 +5,4 @@ db.json
 node_modules/
 .deploy*/
 v1-5-pruned-emaonly.ckpt
+public/

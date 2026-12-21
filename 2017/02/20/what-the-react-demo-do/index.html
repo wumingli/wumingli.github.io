@@ -181,7 +181,7 @@
 <li>npm run prod ——上线，并上传至线上Jekins的FTP服务器</li>
 <li><a href="http://build.58corp.com/view/others/view/zhuanzhuan/job/zhuanzhuan-fe-yunying-release-onlineenv/294/rebuild/parameterized" target="_blank" rel="noopener">http://build.58corp.com/view/others/view/zhuanzhuan/job/zhuanzhuan-fe-yunying-release-onlineenv/294/rebuild/parameterized</a> 替换自己的项目名称，上线（下图）</li>
 </ul>
-<p><img src="https://ww3.sinaimg.cn/large/006tNbRwly1fcwytvj4g6j30fg03gt90.jpg" alt=""></p>
+<p><img src="/img/posts/006tNbRwly1fcwytvj4g6j30fg03gt90.jpg" alt=""></p>
 <h3 id="合并后的webpack-config-js"><a href="#合并后的webpack-config-js" class="headerlink" title="合并后的webpack.config.js"></a>合并后的webpack.config.js</h3><p>拆分or合并？这里我选择了合并，利用process.env.NODE_ENV进行区分开发环境，并选择不同的output/entry/plugin进行配置，个人认为更方便管理，如果你喜欢拆分，可以自行对webpack.config.js进行拆分。</p>
 <figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> PROJECT_NAME = <span class="string">'new-webpack-project'</span>;</span><br><span class="line"><span class="comment">//用脚手架构建出来的项目会被替换成新建的项目名，如const PROJECT_NAME = 'acitivity-reduce-auction';</span></span><br></pre></td></tr></table></figure>
 <p>为给项目瘦身，demo中采用了react-lite，因此，需要在配置文件中作如下映射：</p>

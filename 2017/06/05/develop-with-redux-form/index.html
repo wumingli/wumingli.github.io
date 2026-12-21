@@ -165,9 +165,9 @@
 <p>“只有遇到 React 实在解决不了的问题，你才需要 redux 。”</p>
 </blockquote>
 <p>前些日子开发的转转魔方系统，用于搭建转转日常的运营活动页面，因组件较多，交互复杂，采用了React+redux架构。先上一张“高大上”的截图（当然后台布局、配色可以忽略，因为没有UI资源，是我自己瞎搞的）：</p>
-<p><img src="https://ws1.sinaimg.cn/large/006tNc79ly1fgceo1jvwtj30zy0ltjt5.jpg" alt=""></p>
+<p><img src="/img/posts/006tNc79ly1fgceo1jvwtj30zy0ltjt5.jpg" alt=""></p>
 <p>辣么，为什么采用redux-form呢？<br>先让我们看一下两个普通的表单：</p>
-<p><img src="https://ws4.sinaimg.cn/large/006tNc79ly1fgcfd7twgdj30dw0b1mxh.jpg" alt=""><br><img src="https://ws3.sinaimg.cn/large/006tNc79ly1fgcfd7pce6j30dw0att8z.jpg" alt=""></p>
+<p><img src="/img/posts/006tNc79ly1fgcfd7twgdj30dw0b1mxh.jpg" alt=""><br><img src="/img/posts/006tNc79ly1fgcfd7pce6j30dw0att8z.jpg" alt=""></p>
 <p>相像一下，如果用state来保存要提交的数据，用<code>onChange</code>来获取用户输入，然后改变state中相应数据荐，简直是梦魇一般。</p>
 <p>幸亏，我们有redux和redux-form，redux用来<code>管理状态</code>，redux-form来负责<code>表单数据</code>部分。</p>
 <blockquote>
@@ -183,7 +183,7 @@
 <li>用单个的Action Creator将我们的form与应用挂勾在一起。</li>
 </ul>
 <p><strong>先来了解一下redux-form的生命周期：</strong></p>
-<p><img src="https://raw.githubusercontent.com/erikras/redux-form/master/docs/valueLifecycle.png" alt=""></p>
+<p><img src="/img/posts/valueLifecycle.png" alt=""></p>
 <h2 id="基本用法"><a href="#基本用法" class="headerlink" title="基本用法"></a>基本用法</h2><p>必须要做的第一步，是先把redux-form的reducer用combineReducer方法给到redux。不管我们的应用中有多少form组件，我们只需要执行一次这样的操作：</p>
 <figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> &#123; createStore, combineReducers &#125; <span class="keyword">from</span> <span class="string">'redux'</span>;</span><br><span class="line"><span class="keyword">import</span> &#123; reducer <span class="keyword">as</span> formReducer &#125; <span class="keyword">from</span> <span class="string">'redux-form'</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> reducers = &#123;</span><br><span class="line">  <span class="comment">// ... your other reducers here ...</span></span><br><span class="line">  form: formReducer     <span class="comment">// &lt;---- Mounted at 'form'</span></span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">const</span> reducer = combineReducers(reducers);</span><br><span class="line"><span class="keyword">const</span> store = createStore(reducer);</span><br></pre></td></tr></table></figure>
 <blockquote>
