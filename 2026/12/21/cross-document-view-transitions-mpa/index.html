@@ -1,0 +1,453 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <!--Setting-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <meta http-equiv="Cache-Control" content="no-siteapp">
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="format-detection" content="telephone=no,email=no,adress=no">
+    <meta name="browsermode" content="application">
+    <meta name="screen-orientation" content="portrait">
+    <link rel="dns-prefetch" href="http://wumingli.github.io">
+    <!--SEO-->
+
+
+
+<meta name="robots" content="all" />
+<meta name="google" content="all" />
+<meta name="googlebot" content="all" />
+<meta name="verify" content="all" />
+    <!--Title-->
+
+
+<title>跨文档 View Transitions 实战：让多页站点也有 SPA 级页面转场 | 武明礼个人博客</title>
+
+
+    <link rel="alternate" href="/atom.xml" title="武明礼个人博客" type="application/atom+xml">
+
+
+    <link rel="icon" href="/favicon.ico">
+
+    
+
+
+
+
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/default.min.css?rev=9.12.0">
+
+
+<link rel="stylesheet" href="//cdn.bootcss.com/bootstrap/3.3.4/css/bootstrap.min.css?rev=3.3.4">
+<link rel="stylesheet" href="//cdn.bootcss.com/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="/css/style.css?rev=@@hash">
+
+
+
+
+    
+    <div class="hide">
+    <script src="https://s4.cnzz.com/z_stat.php?id=1261768793&web_id=1263868967" language="JavaScript"></script>
+    </div>
+
+
+
+    
+    
+</head>
+
+
+<!--[if lte IE 8]>
+<style>
+    html{ font-size: 1em }
+</style>
+<![endif]-->
+<!--[if lte IE 9]>
+<div style="ie">你使用的浏览器版本过低，为了你更好的阅读体验，请更新浏览器的版本或者使用其他现代浏览器，比如Chrome、Firefox、Safari等。</div>
+<![endif]-->
+
+<body>
+    <header class="main-header">
+    <div class="main-header-box">
+        <a class="header-avatar" href="/" title="">
+            <img src="/img/avatar.jpg" alt="logo头像">
+        </a>
+        <div class="branding">
+        	<!--<h2 class="text-hide">Snippet主题,从未如此简单有趣</h2>-->
+            
+                 <img src="/img/branding.png" alt="Snippet 博客主题">  
+             
+    	</div>
+    </div>
+</header>
+    <nav class="main-navigation">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="navbar-header"><span class="nav-toggle-button collapsed" data-toggle="collapse" data-target="#main-menu" id="mnav">
+                    <span class="sr-only">Toggle navigation</span>
+                    <i class="fa fa-bars"></i>
+                    </span>
+                </div>
+                <div class="collapse navbar-collapse" id="main-menu">
+                    <ul class="menu">
+                        
+                            <li role="presentation"><a href="/"><i class="fa fa-fw "></i>首页</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/front-article/"><i class="fa fa-fw "></i>前端</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/css/"><i class="fa fa-fw "></i>样式</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/react/"><i class="fa fa-fw "></i>Reactjs</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/personal/"><i class="fa fa-fw "></i>关于</a>
+                            </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+    <section class="content-wrap">
+        <div class="container">
+            <div class="row">
+                <main class="col-md-8 main-content m-post">
+                    <p id="process"></p>
+<article class="post">
+    <div class="post-head">
+        <h1 id="跨文档 View Transitions 实战：让多页站点也有 SPA 级页面转场">
+            
+            跨文档 View Transitions 实战：让多页站点也有 SPA 级页面转场
+            
+        </h1>
+        <div class="post-meta">
+    
+    
+    <span class="categories-meta fa-wrap">
+        <i class="fa fa-folder-open-o"></i>
+        <span>front article</span>
+    </span>
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-tags"></i>
+        <span class="tags-meta">
+            
+            前端  View-Transitions  CSS
+            
+        </span>
+    </span>
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-clock-o"></i>
+        <span class="date-meta">2026/12/21</span>
+    </span>
+</div>
+
+            
+            
+    </div>
+    
+    <div class="post-body">
+        <h2 id="引言"><a href="#引言" class="headerlink" title="引言"></a>引言</h2>
+<p>多页应用（MPA）一直有个体验短板：页面切换是浏览器的一次硬跳转，白屏一闪、滚动条归零，视觉上是「断」的。过去要么上 SPA 路由框架，要么引入 view-transition 类的转场库，代价是整站架构或额外的 JS 包体。</p>
+<p>现在浏览器把这件事收到了 CSS 层：跨文档 View Transitions（Cross-document View Transitions）允许同源的两个普通 HTML 页面之间直接播放转场动画，不需要路由、不需要拦截点击，也不要求改成 SPA。它的思路是「渐进增强」：支持的环境里页面切换是连贯的，不支持的环境里退化成普通跳转，没有任何功能损失。本文按最小接入、共享元素、方向感知、常见坑的顺序，把落地细节和代码过一遍。</p>
+<h2 id="一、最小接入：两行-CSS"><a href="#一、最小接入：两行-CSS" class="headerlink" title="一、最小接入：两行-CSS"></a>一、最小接入：两行 CSS</h2>
+<p>前提条件只有两个：新旧页面同源，且<strong>两个页面都要声明</strong>开启转场：</p>
+<pre><code class="lang-css">/* 两个页面都要加载这段样式 */
+@view-transition {
+  navigation: auto;
+}
+</code></pre>
+<p>就这些。默认效果是新旧两页整页交叉淡入淡出。工作机制大致是：浏览器在旧页面卸载前给它拍一张视觉快照，等新页面完成首次渲染再拍一张，然后在两层快照之间做动画；真实 DOM 只在动画结束后才接管显示。</p>
+<p>几个容易忽略的边界：</p>
+<ul>
+<li>只在一端写 <code>@view-transition</code> 不会触发，必须是新旧文档都声明。</li>
+<li>跨域跳转、在新标签页打开链接不会触发。</li>
+<li>不支持的浏览器会直接忽略这个 at-rule，正常跳转，因此<strong>不要</strong>把关键信息只放在动画里。</li>
+</ul>
+<p>如果站点有「减少动态效果」的无障碍诉求，可以显式关掉：</p>
+<pre><code class="lang-css">@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+</code></pre>
+<h2 id="二、共享元素：让同一个东西「飞过去」"><a href="#二、共享元素：让同一个东西「飞过去」" class="headerlink" title="二、共享元素：让同一个东西「飞过去」"></a>二、共享元素：让同一个东西「飞过去」</h2>
+<p>整页淡入淡出只是及格线。真正拉开体验差距的是共享元素：列表页的封面图放大成详情页的封面，站点头像从右上角滑到文章页顶部。做法是给两端对应的元素一个相同的 <code>view-transition-name</code>：</p>
+<pre><code class="lang-css">/* 列表页和详情页都存在的站点头像 */
+.site-logo {
+  view-transition-name: site-logo;
+}
+</code></pre>
+<p>浏览器会为每个命名元素生成一组伪元素，挂在一棵独立的伪元素树上，结构大致是：</p>
+<pre><code class="lang-text">::view-transition
+├─ ::view-transition-group(site-logo)     牌的定位与变形
+│  ├─ ::view-transition-image-pair(site-logo)
+│  │  ├─ ::view-transition-old(site-logo) 旧页面的快照
+│  │  └─ ::view-transition-new(site-logo) 新页面的快照
+└─ ::view-transition-group(root)          其余整页内容
+</code></pre>
+<p>据此可以单独控制某一组动画，比如给封面一个更长的时长：</p>
+<pre><code class="lang-css">::view-transition-group(post-cover) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+</code></pre>
+<p>有两个硬限制要记住：</p>
+<ol>
+<li><strong>同一时刻，一个 <code>view-transition-name</code> 只能出现在一个元素上。</strong> 同一页面里如果两个节点同名，这组匹配会被跳过。</li>
+<li>命名元素最好在两端都可见；只在一端存在时，浏览器只会做单边的淡入或淡出，而不是变形。</li>
+</ol>
+<p>这带来一个常见需求：文章列表里每张卡片都有封面，但你不能给所有封面都起名 <code>post-cover</code>。解决办法是在点击瞬间只给被点中的那张赋名：</p>
+<pre><code class="lang-js">// 列表页：点击时只给当前卡片赋名，其他卡片保持无名
+document.addEventListener(&quot;click&quot;, (event) =&gt; {
+  const link = event.target.closest(&quot;a.card&quot;);
+  if (!link) return;
+  const cover = link.querySelector(&quot;.cover&quot;);
+  if (cover) cover.style.viewTransitionName = &quot;post-cover&quot;;
+});
+</code></pre>
+<p>详情页的封面则直接在样式里写死 <code>view-transition-name: post-cover</code>。这样只有被点中的卡片会「飞」成详情页封面，其余卡片正常淡出。</p>
+<h2 id="三、方向感知：前进和返回用不同的动画"><a href="#三、方向感知：前进和返回用不同的动画" class="headerlink" title="三、方向感知：前进和返回用不同的动画"></a>三、方向感知：前进和返回用不同的动画</h2>
+<p>默认整页淡入淡出没有方向感。列表进详情应该「向右推进」，点返回应该「向左退回」。跨文档转场里拿方向信息要靠两个事件：旧页面的 <code>pageswap</code> 和新页面的 <code>pagereveal</code>。后者更常用，因为新页面的 DOM 已经就绪，适合在动画开始前调整页面状态：</p>
+<pre><code class="lang-js">window.addEventListener(&quot;pagereveal&quot;, (event) =&gt; {
+  // 没有发生跨文档转场，或不是从站内某个页面跳来的，直接跳过
+  if (!event.viewTransition) return;
+  const from = navigation.activation?.from;
+  if (!from) return;
+
+  const fromUrl = new URL(from.url);
+  const toUrl = new URL(navigation.activation.entry.url);
+
+  // 路径变浅视为返回（如 /posts/foo/ -&gt; /posts/），变深视为前进
+  const isBack = toUrl.pathname.length &lt; fromUrl.pathname.length;
+  document.documentElement.dataset.nav = isBack ? &quot;back&quot; : &quot;forward&quot;;
+});
+</code></pre>
+<p>注意这段代码放在了 <code>pagereveal</code> 里、改动的是 <code>&lt;html&gt;</code> 的 <code>data-nav</code> 属性，而不是去操作 <code>::view-transition-*</code> 伪元素——伪元素只能靠样式表控制。对应的 CSS 用属性选择器切换两组关键帧：</p>
+<pre><code class="lang-css">@keyframes slide-in-right {
+  from { transform: translateX(24px); opacity: 0; }
+}
+@keyframes slide-out-left {
+  to { transform: translateX(-24px); opacity: 0; }
+}
+@keyframes slide-in-left {
+  from { transform: translateX(-24px); opacity: 0; }
+}
+@keyframes slide-out-right {
+  to { transform: translateX(24px); opacity: 0; }
+}
+
+/* 自定义动画时要关掉默认的混合模式，否则透明度叠加会发灰 */
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html[data-nav=&quot;forward&quot;]::view-transition-old(root) {
+  animation-name: slide-out-left;
+}
+html[data-nav=&quot;forward&quot;]::view-transition-new(root) {
+  animation-name: slide-in-right;
+}
+html[data-nav=&quot;back&quot;]::view-transition-old(root) {
+  animation-name: slide-out-right;
+}
+html[data-nav=&quot;back&quot;]::view-transition-new(root) {
+  animation-name: slide-in-left;
+}
+</code></pre>
+<p>这里有两个细节值得说明：</p>
+<ul>
+<li>先写基础规则、再写方向规则，而不是依赖默认交叉淡入淡出。覆盖 <code>animation-name</code> 会一次性替换 UA 的默认动画，所以淡入淡出要自己补齐。</li>
+<li>给 <code>::view-transition-old/new(root)</code> 设置 <code>mix-blend-mode: normal</code> 很重要。浏览器默认用 <code>plus-lighter</code> 做混合，配合位移和透明度会出现发白或发灰的观感。</li>
+</ul>
+<h2 id="四、几个上线前必须知道的坑"><a href="#四、几个上线前必须知道的坑" class="headerlink" title="四、几个上线前必须知道的坑"></a>四、几个上线前必须知道的坑</h2>
+<p><strong>1. 新页面首次渲染太慢，转场会被直接跳过。</strong> 浏览器要等新文档完成首次渲染才能拍快照，这个等待有上限（Chromium 的实现约为数秒）。如果 stylesheet、同步脚本或服务端响应拖慢首屏，用户看到的就是一次普通硬跳转。所以做转场前先把渲染阻塞资源压下去，别指望动画掩盖性能问题。</p>
+<p><strong>2. 别在 <code>pagereveal</code> 里做重活。</strong> 这个事件触发时转场已经 pending，里面如果有同步的长任务，会推迟首帧，轻则掉帧，重则跳过转场。只做读 <code>location</code>、设 <code>dataset</code> 这类微任务，数据获取放 <code>pageshow</code> 或更早。</p>
+<p><strong>3. 时长控制在 200~300 毫秒。</strong> 跨文档转场天然带一点「等待感」，动画每多 100ms，用户会觉得链接变慢。共享元素的位移可以略长，整页切换不宜超过 300ms。</p>
+<p><strong>4. 命名元素在两端尺寸差异过大时，变形会糊。</strong> 浏览器对 <code>old</code> 和 <code>new</code> 快照做的是拉伸与交叉淡入淡出，封面图从 120×80 拉到 1200×800，中间过程会明显失真。常见做法是给容器加圆角、<code>object-fit: cover</code>，并给这一组单独配更短的交叉淡入时长；也可以直接接受「轻微模糊」的观感，视觉上反而更像镜头对焦。</p>
+<p><strong>5. 调试要放慢动画。</strong> 在 DevTools 的 Animations 面板里把 playback rate 调到 10%，或者临时把 <code>animation-duration</code> 改成 2s，才能看清是哪一个伪元素在动。排查「共享元素没生效」时，先检查两端计算样式里的 <code>view-transition-name</code> 是否一致且唯一。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2>
+<p>跨文档 View Transitions 的价值不在「炫」，而在于它把页面转场从框架能力还原成了平台能力：内容站、文档站、电商列表到详情，都可以在不改架构的前提下获得连贯的切换体验。我的建议是分三步落地：先用两行 CSS 开启整页淡入淡出，验证两个页面都声明、首屏够快；再给一到两个真正有意义的共享元素（头像、封面、标题）命名；最后加方向感知和 <code>prefers-reduced-motion</code> 兜底。至于那些每张卡片都要参与转场的复杂场景，现阶段仍要权衡收益——转场是锦上添花，首屏速度才是底线。</p>
+
+    </div>
+
+    <div class="post-footer">   
+        <div>
+            
+                转载声明: 商业转载请联系作者获得授权,非商业转载请注明出处 © Wumingli
+            
+        </div>
+        <div>
+            
+                License: <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" target="_blank">
+知识共享署名-非商业性使用-禁止演绎 3.0 未本地化版本许可协议（CC BY-NC-ND 3.0）
+</a>
+            
+        </div>  
+    </div>
+</article>
+
+<div class="article-nav prev-next-wrap clearfix">
+    <a href="/2026/12/21/ai-openai-eim1-goal-drift-1221/" class="next-post btn btn-default">下一篇<i class="fa fa-angle-right fa-fw"></i></a>
+</div>
+                </main>
+                
+    <aside class="col-md-4 sidebar">
+        
+        
+    <div class="widget notification">
+        <h3 class="title">网站公告</h3>
+        <div>
+            <p>主题Snippet v1.1.0版本已经上线！欢迎更新~ <br/>
+主题下载：<a href="https://github.com/shenliyang/hexo-theme-snippet" title="fork me" target="_blank">Snippet主题</a> <br/>
+<hr/>接受贡献，包括不限于提交问题与需求，修复代码。欢迎Pull Request。<br/>支持主题：<a href="https://github.com/shenliyang/hexo-theme-snippet/stargazers">Star一下</a>
+</p>
+        </div>
+    </div>
+
+        
+        
+    <div class="widget">
+      <h3 class="title">社交</h3> 
+        <div class="content social">
+            
+	            <a href="//wumingli.github.io" rel="external nofollow" title="Github" target="_blank">
+			    	<i class="git fa fa-git"></i>
+			    </a>
+            
+	            <a href="mailto:17978611@qq.com" rel="external nofollow" title="邮箱" target="_blank">
+			    	<i class="envelope-o fa fa-envelope-o"></i>
+			    </a>
+            
+	            <a href="/" rel="external nofollow" title="联系QQ" target="_blank">
+			    	<i class="qq fa fa-qq"></i>
+			    </a>
+            
+	            <a href="//weibo.com/wumingli" rel="external nofollow" title="微博" target="_blank">
+			    	<i class="weibo fa fa-weibo"></i>
+			    </a>
+            
+	            <a href="/" rel="external nofollow" title="QQ群" target="_blank">
+			    	<i class="users fa fa-users"></i>
+			    </a>
+            
+	            <a href="/atom.xml" rel="external nofollow" title="RSS" target="_blank">
+			    	<i class="feed fa fa-feed"></i>
+			    </a>
+            
+        </div>
+    </div>
+
+
+        
+        
+    <div class="widget">
+        <h3 class="title">Categories</h3>
+        <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/css/"><i class="fa" aria-hidden="true">css</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/front-article/"><i class="fa" aria-hidden="true">front article</i></a><span class="category-list-count">7</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/html/"><i class="fa" aria-hidden="true">html</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/javascript/"><i class="fa" aria-hidden="true">javascript</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/personal/"><i class="fa" aria-hidden="true">personal</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link current" href="/categories/前端/"><i class="fa" aria-hidden="true">前端</i></a><span class="category-list-count">3</span></li></ul>
+    </div>
+
+
+        
+        
+    <div class="widget">
+      <h3 class="title">Archives</h3>
+        <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/12/"><i class="fa" aria-hidden="true">December 2017</i></a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/06/"><i class="fa" aria-hidden="true">June 2017</i></a><span class="archive-list-count">4</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/05/"><i class="fa" aria-hidden="true">May 2017</i></a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/04/"><i class="fa" aria-hidden="true">April 2017</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/02/"><i class="fa" aria-hidden="true">February 2017</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/11/"><i class="fa" aria-hidden="true">November 2016</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/09/"><i class="fa" aria-hidden="true">September 2016</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/07/"><i class="fa" aria-hidden="true">July 2016</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/06/"><i class="fa" aria-hidden="true">June 2016</i></a><span class="archive-list-count">1</span></li></ul>
+    </div>
+
+
+        
+        
+  <div class="widget">
+    <h3 class="title">Tag Cloud</h3>
+    <div class="content tag-cloud">
+        <a href="/tags/react/" style="font-size: 10px;">react</a>
+    </div>
+  </div>
+
+
+        
+        
+    <div class="widget">
+        <h3 class="title">Friends</h3>
+        <div class="content friends-link">
+        
+            <a href="http://www.shenliyang.com" class="fa" target="_blank">个人博客</a>
+        
+        </div>
+    </div>
+
+
+        
+    </aside>
+
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+    <div class="container">
+        <div class="row">
+        </div>
+    </div>
+</footer>
+
+
+
+
+
+
+    <div class="copyright">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12"> 
+                <span>Copyright &copy; 2017
+                </span> | 
+                <span>
+                    Powered by <a href="//hexo.io" class="copyright-links" target="_blank" rel="nofollow">Hexo</a>
+                </span> | 
+                <span>
+                    Theme by <a href="//github.com/shenliyang/hexo-theme-snippet.git" class="copyright-links" target="_blank" rel="nofollow">Snippet</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+  <script src="/assets/highlight.pack.js?rev=@@hash"></script>
+  <script>
+    hljs.configure({
+      tabReplace: '  ',
+      useBR: false
+    });
+    hljs.initHighlighting(); //初始化代码高亮 
+  </script>
+
+<script src="/js/app.js?rev=@@hash"></script>
+<style>
+.code pre br {
+    display: none;
+  }
+  td.code pre {
+    padding:10px;
+    background-color:#f0f0f0;
+  }
+  td.code pre span.hljs {
+    padding: 0.075em 0
+  }
+</style>
+
+</body>
+</html>
