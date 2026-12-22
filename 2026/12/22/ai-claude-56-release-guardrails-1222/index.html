@@ -1,0 +1,322 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <!--Setting-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <meta http-equiv="Cache-Control" content="no-siteapp">
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="format-detection" content="telephone=no,email=no,adress=no">
+    <meta name="browsermode" content="application">
+    <meta name="screen-orientation" content="portrait">
+    <link rel="dns-prefetch" href="http://wumingli.github.io">
+    <!--SEO-->
+
+
+
+<meta name="robots" content="all" />
+<meta name="google" content="all" />
+<meta name="googlebot" content="all" />
+<meta name="verify" content="all" />
+    <!--Title-->
+
+
+<title>Anthropic 发布 Claude 5.6 系列：编程基准 57.6% 反超 GPT-6.3 Astra，预训练研究请求回退旧模型 | 武明礼个人博客</title>
+
+
+    <link rel="alternate" href="/atom.xml" title="武明礼个人博客" type="application/atom+xml">
+
+
+    <link rel="icon" href="/favicon.ico">
+
+    
+
+
+
+
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/default.min.css?rev=9.12.0">
+
+
+<link rel="stylesheet" href="//cdn.bootcss.com/bootstrap/3.3.4/css/bootstrap.min.css?rev=3.3.4">
+<link rel="stylesheet" href="//cdn.bootcss.com/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="/css/style.css?rev=@@hash">
+
+
+
+
+    
+    <div class="hide">
+    <script src="https://s4.cnzz.com/z_stat.php?id=1261768793&web_id=1263868967" language="JavaScript"></script>
+    </div>
+
+
+
+    
+    
+</head>
+
+
+<!--[if lte IE 8]>
+<style>
+    html{ font-size: 1em }
+</style>
+<![endif]-->
+<!--[if lte IE 9]>
+<div style="ie">你使用的浏览器版本过低，为了你更好的阅读体验，请更新浏览器的版本或者使用其他现代浏览器，比如Chrome、Firefox、Safari等。</div>
+<![endif]-->
+
+<body>
+    <header class="main-header">
+    <div class="main-header-box">
+        <a class="header-avatar" href="/" title="">
+            <img src="/img/avatar.jpg" alt="logo头像">
+        </a>
+        <div class="branding">
+        	<!--<h2 class="text-hide">Snippet主题,从未如此简单有趣</h2>-->
+            
+                 <img src="/img/branding.png" alt="Snippet 博客主题">  
+             
+    	</div>
+    </div>
+</header>
+    <nav class="main-navigation">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="navbar-header"><span class="nav-toggle-button collapsed" data-toggle="collapse" data-target="#main-menu" id="mnav">
+                    <span class="sr-only">Toggle navigation</span>
+                    <i class="fa fa-bars"></i>
+                    </span>
+                </div>
+                <div class="collapse navbar-collapse" id="main-menu">
+                    <ul class="menu">
+                        
+                            <li role="presentation"><a href="/"><i class="fa fa-fw "></i>首页</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/front-article/"><i class="fa fa-fw "></i>前端</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/css/"><i class="fa fa-fw "></i>样式</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/react/"><i class="fa fa-fw "></i>Reactjs</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/personal/"><i class="fa fa-fw "></i>关于</a>
+                            </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+    <section class="content-wrap">
+        <div class="container">
+            <div class="row">
+                <main class="col-md-8 main-content m-post">
+                    <p id="process"></p>
+<article class="post">
+    <div class="post-head">
+        <h1 id="Anthropic 发布 Claude 5.6 系列：编程基准 57.6% 反超 GPT-6.3 Astra，预训练研究请求回退旧模型">
+            
+            Anthropic 发布 Claude 5.6 系列：编程基准 57.6% 反超 GPT-6.3 Astra，预训练研究请求回退旧模型
+            
+        </h1>
+        <div class="post-meta">
+    
+    
+    <span class="categories-meta fa-wrap">
+        <i class="fa fa-folder-open-o"></i>
+        <span>AI热点</span>
+    </span>
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-tags"></i>
+        <span class="tags-meta">
+            
+            AI热点  Anthropic  Claude
+            
+        </span>
+    </span>
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-clock-o"></i>
+        <span class="date-meta">2026/12/22</span>
+    </span>
+</div>
+
+            
+            
+    </div>
+    
+    <div class="post-body">
+        <h2 id="事件概述"><a href="#事件概述" class="headerlink" title="事件概述"></a>事件概述</h2>
+<p>美东时间 12 月 21 日（北京时间 12 月 22 日凌晨），Anthropic 同时发布 Claude Opus 5.6 和 Claude Sonnet 5.6。两款模型 API 定价与上一代持平，Sonnet 5.6 直接成为 claude.ai 免费版的默认模型；同步上线 Claude 3D Builds（Beta），支持用自然语言生成、修改 3D 模型并导出为可用于 3D 打印或 CAD 的文件。</p>
+<p>这次发布站在两条线索的交点上。一条是基准：Anthropic 宣称新模型在编程、综合智能、法律与科研等测试中领先 OpenAI 的 GPT-6.3 Astra 和谷歌的 Gemini 4 Neon，甚至超过了自家定位更高的 Fable 5.2。另一条是安全政策：一周前（12 月 18 日）公布、针对外部用户「大模型预训练研究」的限制引发了不小反弹，而这次 Opus 5.6 正式启用了那套拦截器。</p>
+<h2 id="关键事实"><a href="#关键事实" class="headerlink" title="关键事实"></a>关键事实</h2>
+<ul>
+<li><strong>定价</strong>：API 价格不变。Opus 5.6 每百万输入 Token 4 美元、输出 20 美元；Sonnet 5.6 分别为 2 美元和 10 美元。Sonnet 5.6 成为 Claude 免费版默认模型，付费套餐同步上线。</li>
+<li><strong>编程基准</strong>：FrontierCode 2.0 Main 中，Opus 5.6 得 57.6%，较 Opus 5.5 的 47.3% 提升 10.3 个百分点；Sonnet 5.6 得 52.1%；官方对比的 GPT-6.3 Astra 为 44.1%。Terminal-Bench 4.1 上 Opus 5.6 为 73.0%、Sonnet 5.6 为 67.9%。</li>
+<li><strong>综合智能</strong>：Artificial Analysis 的 Intelligence Index 中，Opus 5.6 从上一代的 55 分升至 65 分，高于 Fable 5.2 的 62 分、GPT-6.3 Astra 的 61 分和 Gemini 4 Neon 的 59 分。</li>
+<li><strong>空间与工程设计</strong>：Anthropic 安排了一个电路板设计测试，模型要按图纸与规格自行选器件、设计并布局。Opus 5.6 的 5 次设计有 3 次通过全部检查，另两次各差一项；Opus 5.5 的 5 次全部未通过。两款模型的设计只做了仿真，没有制造实物。</li>
+<li><strong>思考模式</strong>：自适应思考默认开启且不可关闭。Opus 5.6 另有 Fast 模式，速度最高为常规模式的 2.5 倍，价格翻倍，已在 Google Cloud 上线。</li>
+<li><strong>预训练研究拦截</strong>：Opus 5.6 加载了分类器，请求涉及预训练数据、分词器、模型架构、优化器与扩展定律时会提示并自动回退到 Opus 5.5 处理；Anthropic 称受影响会话低于 0.1%。Sonnet 5.6 没有这个分类器，但两款模型都在训练阶段限制了相关能力，目标是不显著超过 Opus 5.5。密码分析及相关高级数学（数论、计算复杂性、量子算法、部分代数几何与组合数学）同样回退到 5.5 代；高级生物安全限制首次覆盖到 Sonnet 系列。</li>
+<li><strong>争议背景</strong>：12 月 18 日政策公布后，开发者社区出现名为「Declaude」的退订行动，核心质疑是 Anthropic 内部研究不受同等限制，属于内外双重标准；英伟达、马斯克也公开批评。Anthropic 称曾因安全防护推迟 Opus 5.6 的全面发布，并同步更新了第二版《Claude 宪章》。</li>
+<li><strong>商业面</strong>：发布当天是 Anthropic 纳入纳斯达克 100 指数首日，早盘一度跌超 10%，收跌 4.2%。12 月 21 日至 2027 年 1 月 3 日，符合条件的付费用户最高可获 2 倍用量，部分老用户还有限时额度重置。</li>
+</ul>
+<blockquote>
+<p>口径说明：各家转述的推理档位不一致。Medium 档下 Opus 5.6 约 56%、Sonnet 5.6 约 47%，57.6% 与 52.1% 对应的是最高档（Xhigh）；AA 指数 65 与 64.82 的差异属四舍五入。比较分数前需先对齐档位。</p>
+</blockquote>
+<h2 id="影响与解读"><a href="#影响与解读" class="headerlink" title="影响与解读"></a>影响与解读</h2>
+<p><strong>第一，编程模型要按「每美元得分」挑档位，而不是按型号名。</strong> 按第三方测评转述，Sonnet 5.6 在 Medium 档约 49.1 分、单任务成本约 0.73 美元；上调到 High 档 54.2 分、约 1.40 美元，反而不如 Opus 5.6 的 Low 档（58.7 分、约 1.42 美元）。同一个产品里，不同任务的推理档位可以差出一倍性价比，选型表应该带上成本列。</p>
+<p><strong>第二，「回退」是一种很特别的产品行为。</strong> 被拦截的请求不是拒绝服务，而是静默换到上一代模型。对做科研辅助、代码审计平台的团队来说，同一份代码在不同话题下换模型，输出风格、上下文长度策略、工具调用习惯都可能变。真正要评估的是「我的流量里有多少会撞上分类器」，而不是平均分 57.6%。0.1% 是 Anthropic 的自估数字，外部无法核对。</p>
+<p><strong>第三，前沿能力正在变成「有护栏的定向供应」。</strong> 同一天 OpenAI 推出 Voyager 计划，只对受邀机构开放未发布的 GPT-Ada；Anthropic 则用分类器限制 Opus 5.6 的研究用途。两家在同一周做了同一件事：把最强能力收窄为受控供应。普通开发者买得到的是「准前沿」，所以把模型封装成可替换层、把私有评测集攥在自己手里，比押注某个型号更靠谱。</p>
+<p><strong>第四，争议没有翻篇。</strong>「外部拦截、内部开绿灯」是 Anthropic 公关上最难解释的一点，开发者的不信任会直接转化成迁移意愿。后续值得观察两件事：会不会出现误伤正常工程咨询的案例，以及 Anthropic 如何调整分类器阈值。</p>
+<h2 id="参考来源"><a href="#参考来源" class="headerlink" title="参考来源"></a>参考来源</h2>
+<ul>
+<li>华尔街见闻（网易转载）：<a href="https://www.163.com/dy/article/LENPTKBS05198NMR.html">https://www.163.com/dy/article/LENPTKBS05198NMR.html</a></li>
+<li>腾讯新闻《Anthropic深夜连发两款新模型》：<a href="https://news.qq.com/rain/a/20261222A051A200">https://news.qq.com/rain/a/20261222A051A200</a></li>
+<li>IT之家《国内开发者如何使用 Claude Opus 5.6 等系列》：<a href="https://www.ithome.com/1/045/628.htm">https://www.ithome.com/1/045/628.htm</a></li>
+<li>南方财经《DeepSeek将首次向普通用户收费；黄仁勋致歉》：<a href="https://www.sfccn.com/2026/12-22/2OMDE0MDdfMjM0NjI2OQ.html">https://www.sfccn.com/2026/12-22/2OMDE0MDdfMjM0NjI2OQ.html</a></li>
+<li>网易科技《Claude 5.6连发两弹！编程双超 GPT-6.3 Astra》：<a href="https://www.163.com/dy/article/LEO6HM9M0511DSSR.html">https://www.163.com/dy/article/LEO6HM9M0511DSSR.html</a></li>
+</ul>
+
+    </div>
+
+    <div class="post-footer">   
+        <div>
+            
+                转载声明: 商业转载请联系作者获得授权,非商业转载请注明出处 © Wumingli
+            
+        </div>
+        <div>
+            
+                License: <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" target="_blank">
+知识共享署名-非商业性使用-禁止演绎 3.0 未本地化版本许可协议（CC BY-NC-ND 3.0）
+</a>
+            
+        </div>  
+    </div>
+</article>
+
+<div class="article-nav prev-next-wrap clearfix">
+    <a href="/2026/12/21/cross-document-view-transitions-mpa/" class="next-post btn btn-default">下一篇<i class="fa fa-angle-right fa-fw"></i></a>
+</div>
+                </main>
+                
+    <aside class="col-md-4 sidebar">
+        
+        
+    
+
+        
+        
+    
+
+
+        
+        
+    <div class="widget">
+        <h3 class="title">Categories</h3>
+        <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/css/"><i class="fa" aria-hidden="true">css</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/front-article/"><i class="fa" aria-hidden="true">front article</i></a><span class="category-list-count">7</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/html/"><i class="fa" aria-hidden="true">html</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/javascript/"><i class="fa" aria-hidden="true">javascript</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/personal/"><i class="fa" aria-hidden="true">personal</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link current" href="/categories/前端/"><i class="fa" aria-hidden="true">前端</i></a><span class="category-list-count">3</span></li></ul>
+    </div>
+
+
+        
+        
+    <div class="widget">
+      <h3 class="title">Archives</h3>
+        <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/12/"><i class="fa" aria-hidden="true">December 2017</i></a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/06/"><i class="fa" aria-hidden="true">June 2017</i></a><span class="archive-list-count">4</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/05/"><i class="fa" aria-hidden="true">May 2017</i></a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/04/"><i class="fa" aria-hidden="true">April 2017</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/02/"><i class="fa" aria-hidden="true">February 2017</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/11/"><i class="fa" aria-hidden="true">November 2016</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/09/"><i class="fa" aria-hidden="true">September 2016</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/07/"><i class="fa" aria-hidden="true">July 2016</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/06/"><i class="fa" aria-hidden="true">June 2016</i></a><span class="archive-list-count">1</span></li></ul>
+    </div>
+
+
+        
+        
+  <div class="widget">
+    <h3 class="title">Tag Cloud</h3>
+    <div class="content tag-cloud">
+        <a href="/tags/react/" style="font-size: 10px;">react</a>
+    </div>
+  </div>
+
+
+        
+        
+    <div class="widget">
+        <h3 class="title">Friends</h3>
+        <div class="content friends-link">
+        
+            <a href="http://www.shenliyang.com" class="fa" target="_blank">个人博客</a>
+        
+        </div>
+    </div>
+
+
+        
+    </aside>
+
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+    <div class="container">
+        <div class="row">
+        </div>
+    </div>
+</footer>
+
+
+
+
+
+
+    <div class="copyright">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12"> 
+                <span>Copyright &copy; 2017
+                </span> | 
+                <span>
+                    Powered by <a href="//hexo.io" class="copyright-links" target="_blank" rel="nofollow">Hexo</a>
+                </span> | 
+                <span>
+                    Theme by <a href="//github.com/shenliyang/hexo-theme-snippet.git" class="copyright-links" target="_blank" rel="nofollow">Snippet</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+  <script src="/assets/highlight.pack.js?rev=@@hash"></script>
+  <script>
+    hljs.configure({
+      tabReplace: '  ',
+      useBR: false
+    });
+    hljs.initHighlighting(); //初始化代码高亮 
+  </script>
+
+<script src="/js/app.js?rev=@@hash"></script>
+<style>
+.code pre br {
+    display: none;
+  }
+  td.code pre {
+    padding:10px;
+    background-color:#f0f0f0;
+  }
+  td.code pre span.hljs {
+    padding: 0.075em 0
+  }
+</style>
+
+</body>
+</html>
