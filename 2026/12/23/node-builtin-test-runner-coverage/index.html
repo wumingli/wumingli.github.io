@@ -1,0 +1,427 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <!--Setting-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <meta http-equiv="Cache-Control" content="no-siteapp">
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="format-detection" content="telephone=no,email=no,adress=no">
+    <meta name="browsermode" content="application">
+    <meta name="screen-orientation" content="portrait">
+    <link rel="dns-prefetch" href="http://wumingli.github.io">
+    <!--SEO-->
+
+
+
+<meta name="robots" content="all" />
+<meta name="google" content="all" />
+<meta name="googlebot" content="all" />
+<meta name="verify" content="all" />
+    <!--Title-->
+
+
+<title>不装 Jest 也能跑 CI：Node.js 内置测试运行器 + 覆盖率阈值 + mock 计时器实测 | 武明礼个人博客</title>
+
+
+    <link rel="alternate" href="/atom.xml" title="武明礼个人博客" type="application/atom+xml">
+
+
+    <link rel="icon" href="/favicon.ico">
+
+    
+
+
+
+
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/default.min.css?rev=9.12.0">
+
+
+<link rel="stylesheet" href="//cdn.bootcss.com/bootstrap/3.3.4/css/bootstrap.min.css?rev=3.3.4">
+<link rel="stylesheet" href="//cdn.bootcss.com/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="/css/style.css?rev=@@hash">
+
+
+
+
+    
+    <div class="hide">
+    <script src="https://s4.cnzz.com/z_stat.php?id=1261768793&web_id=1263868967" language="JavaScript"></script>
+    </div>
+
+
+
+    
+    
+</head>
+
+
+<!--[if lte IE 8]>
+<style>
+    html{ font-size: 1em }
+</style>
+<![endif]-->
+<!--[if lte IE 9]>
+<div style="ie">你使用的浏览器版本过低，为了你更好的阅读体验，请更新浏览器的版本或者使用其他现代浏览器，比如Chrome、Firefox、Safari等。</div>
+<![endif]-->
+
+<body>
+    <header class="main-header">
+    <div class="main-header-box">
+        <a class="header-avatar" href="/" title="">
+            <img src="/img/avatar.jpg" alt="logo头像">
+        </a>
+        <div class="branding">
+        	<!--<h2 class="text-hide">Snippet主题,从未如此简单有趣</h2>-->
+            
+                 <img src="/img/branding.png" alt="Snippet 博客主题">  
+             
+    	</div>
+    </div>
+</header>
+    <nav class="main-navigation">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="navbar-header"><span class="nav-toggle-button collapsed" data-toggle="collapse" data-target="#main-menu" id="mnav">
+                    <span class="sr-only">Toggle navigation</span>
+                    <i class="fa fa-bars"></i>
+                    </span>
+                </div>
+                <div class="collapse navbar-collapse" id="main-menu">
+                    <ul class="menu">
+                        
+                            <li role="presentation"><a href="/"><i class="fa fa-fw "></i>首页</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/front-article/"><i class="fa fa-fw "></i>前端</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/css/"><i class="fa fa-fw "></i>样式</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/react/"><i class="fa fa-fw "></i>Reactjs</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/personal/"><i class="fa fa-fw "></i>关于</a>
+                            </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+    <section class="content-wrap">
+        <div class="container">
+            <div class="row">
+                <main class="col-md-8 main-content m-post">
+                    <p id="process"></p>
+<article class="post">
+    <div class="post-head">
+        <h1 id="不装 Jest 也能跑 CI：Node.js 内置测试运行器 + 覆盖率阈值 + mock 计时器实测">
+            
+            不装 Jest 也能跑 CI：Node.js 内置测试运行器 + 覆盖率阈值 + mock 计时器实测
+            
+        </h1>
+        <div class="post-meta">
+    
+    
+    <span class="categories-meta fa-wrap">
+        <i class="fa fa-folder-open-o"></i>
+        <span>front article</span>
+    </span>
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-tags"></i>
+        <span class="tags-meta">
+            
+            前端  nodejs  testing
+            
+        </span>
+    </span>
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-clock-o"></i>
+        <span class="date-meta">2026/12/23</span>
+    </span>
+</div>
+
+            
+            
+    </div>
+    
+    <div class="post-body">
+        <h2 id="为什么重新看-node---test"><a href="#为什么重新看-node---test" class="headerlink" title="为什么重新看-node---test"></a>为什么重新看 <code>node --test</code></h2>
+<p>上一篇写了 Node 22 能直接跑 TypeScript（类型剥离）。既然运行时已经能吞 <code>.ts</code>，那么「跑测试」这件事是不是也可以不再拉一整套 Jest/Vitest？对一个纯逻辑库、CLI 工具或 Node 服务来说，答案是越来越可以。</p>
+<p>内置测试运行器的好处不是省几个 MB，而是<strong>测试进程和线上进程是同一个 Node、同一套 ESM/CJS 解析、同一套定时器与 <code>fetch</code> 实现</strong>，少了一层「测试环境里过、线上就挂」的转换栈。代价是它没有 DOM、没有组件树、快照和 HTML 覆盖率报告也还很弱。下面用一个 20 行的真实小模块，把能用的部分和会踩的坑一次性跑出来。</p>
+<p>本文全部命令与输出均在 <strong>Node v22.23.4 / macOS</strong> 实测，代码可直接复制复现。</p>
+<h2 id="一、最小闭环：三个文件，一条命令"><a href="#一、最小闭环：三个文件，一条命令" class="headerlink" title="一、最小闭环：三个文件，一条命令"></a>一、最小闭环：三个文件，一条命令</h2>
+<p>被测模块 <code>src.mjs</code>：</p>
+<pre><code class="lang-js">export function clamp(n, min, max) {
+  if (max &lt; min) throw new RangeError(&#39;max &lt; min&#39;);
+  return Math.min(Math.max(n, min), max);
+}
+
+export async function retry(fn, { retries = 2, delay = 100, sleep = (ms) =&gt; new Promise(r =&gt; setTimeout(r, ms)) } = {}) {
+  let err;
+  for (let i = 0; i &lt;= retries; i++) {
+    try { return await fn(i); } catch (e) { err = e; if (i &lt; retries) await sleep(delay); }
+  }
+  throw err;
+}
+
+export function debounce(fn, wait, timer = { setTimeout, clearTimeout }) {
+  let t;
+  return (...args) =&gt; {
+    timer.clearTimeout(t);
+    t = timer.setTimeout(() =&gt; fn(...args), wait);
+  };
+}
+</code></pre>
+<p>测试文件 <code>test/src.test.mjs</code>：</p>
+<pre><code class="lang-js">import test, { mock } from &#39;node:test&#39;;
+import assert from &#39;node:assert/strict&#39;;
+import { clamp, retry, debounce } from &#39;../src.mjs&#39;;
+
+test(&#39;clamp 边界&#39;, () =&gt; {
+  assert.equal(clamp(5, 0, 10), 5);
+  assert.equal(clamp(-1, 0, 10), 0);
+  assert.equal(clamp(99, 0, 10), 10);
+  assert.throws(() =&gt; clamp(1, 5, 1), RangeError);
+});
+
+test(&#39;retry 在第三次成功&#39;, async () =&gt; {
+  let calls = 0;
+  const sleep = mock.fn(async () =&gt; {});
+  const r = await retry(async () =&gt; { calls++; if (calls &lt; 3) throw new Error(&#39;boom&#39;); return &#39;ok&#39;; }, { retries: 2, delay: 50, sleep });
+  assert.equal(r, &#39;ok&#39;);
+  assert.equal(calls, 3);
+  assert.equal(sleep.mock.callCount(), 2);
+});
+
+test(&#39;debounce 只执行最后一次&#39;, () =&gt; {
+  mock.timers.enable({ apis: [&#39;setTimeout&#39;] });
+  try {
+    const calls = [];
+    const d = debounce((x) =&gt; calls.push(x), 200);
+    d(&#39;a&#39;); d(&#39;b&#39;);
+    mock.timers.tick(199);
+    assert.deepEqual(calls, []);
+    d(&#39;c&#39;);
+    mock.timers.tick(200);
+    assert.deepEqual(calls, [&#39;c&#39;]);
+  } finally { mock.timers.reset(); }
+});
+</code></pre>
+<pre><code class="lang-bash">node --test
+# # tests 3
+# # pass 3
+# # fail 0
+</code></pre>
+<p>不用 <code>package.json</code> 里的 <code>test</code> 脚本，也不用任何 devDependency。默认发现规则涵盖 <code>**/*.test.{js,mjs,cjs}</code>、<code>**/test/**</code>、<code>**/__tests__/**</code>；也可以显式传 glob，<code>node --test &quot;test/**/*.test.mjs&quot;</code> 实测同样是 3 个通过。</p>
+<p>执行模型值得记一笔：<strong>单个文件内的用例顺序执行，不同文件之间并行</strong>（默认每个文件一个子进程）。并行度默认取机器的可用核心数，本机 <code>os.availableParallelism()</code> 返回 8，可用 <code>--test-concurrency=4</code> 压住，避免 CI 小机器上内存打满。</p>
+<h2 id="二、断言与-mock：node:test-自带的够用吗"><a href="#二、断言与-mock：node:test-自带的够用吗" class="headerlink" title="二、断言与-mock：node:test-自带的够用吗"></a>二、断言与 mock：<code>node:test</code> 自带的够用吗</h2>
+<p><strong>断言</strong>用 <code>node:assert/strict</code>：<code>equal</code> / <code>deepEqual</code> / <code>throws</code> 都在，且 <code>strict</code> 模式下 <code>==</code> 与 <code>===</code> 不再混用，少一类低级错误。</p>
+<p><strong>子测试</strong>用 <code>t.test</code>，可以把一组相关断言收进同一个父用例，失败时定位更细：</p>
+<pre><code class="lang-js">test(&#39;clamp 参数校验&#39;, async (t) =&gt; {
+  await t.test(&#39;正常区间&#39;, () =&gt; assert.equal(clamp(3, 1, 5), 3));
+  await t.test(&#39;上下界相等&#39;, () =&gt; assert.equal(clamp(9, 4, 4), 4));
+});
+</code></pre>
+<p>加上一个 <code>mock.method</code> 用例（见下），总数变成 <code>tests 7 / pass 7</code>。</p>
+<p><strong>函数 mock</strong> 直接用 <code>mock.fn</code>：<code>retry</code> 那个用例里给它注入了一个假的 <code>sleep</code>，断言的是一次重试流程里「睡」了 2 次而不是真的等待，测试从 100ms 变成 0.4ms（输出里 <code>duration_ms: 0.466917</code>）。</p>
+<p><strong>时间 mock</strong> 用 <code>mock.timers</code> 控制 <code>setTimeout</code>，这一点比 Jest 的假定时器更简洁：</p>
+<pre><code class="lang-js">test(&#39;mock.method 替换对象方法&#39;, () =&gt; {
+  const store = { save() { throw new Error(&#39;不应执行&#39;); } };
+  const m = mock.method(store, &#39;save&#39;, (x) =&gt; `saved:${x}`);
+  store.save(&#39;a&#39;); store.save(&#39;b&#39;);
+  assert.equal(m.mock.callCount(), 2);
+  assert.deepEqual(store.save.mock.calls[0].arguments, [&#39;a&#39;]);
+  m.mock.restore();
+  assert.throws(() =&gt; store.save(&#39;c&#39;), /不应执行/);
+});
+</code></pre>
+<p>两个容易忘的细节：<code>mock.timers.enable({ apis: [&#39;setTimeout&#39;] })</code> 只接管列出的 API，用到 <code>Date.now()</code> 要额外加 <code>&#39;Date&#39;</code>；<code>mock.timers.reset()</code> 一定要放 <code>try/finally</code>，否则一个用例失败会污染同文件后面的用例。<code>m.mock.restore()</code> 同理，不还原就会把桩方法泄漏到后续测试。</p>
+<h2 id="三、覆盖率：真正的坑是「统计了谁」"><a href="#三、覆盖率：真正的坑是「统计了谁」" class="headerlink" title="三、覆盖率：真正的坑是「统计了谁」"></a>三、覆盖率：真正的坑是「统计了谁」</h2>
+<pre><code class="lang-bash">node --test --experimental-test-coverage
+</code></pre>
+<p>在本机的工作目录里第一次跑，报告让我愣了一下：<code>all files | 40.47 | 55.07 | 38.71</code>，表里还列出一堆压根不属于项目的 <code>.cjs</code> 文件——因为进程启动时被预加载、被 require 的模块都会被 V8 计入覆盖。<strong>覆盖率默认统计的是整个进程加载过的所有 JS，而不只是你的源码。</strong></p>
+<p>两个修法，实测都有效：</p>
+<ol>
+<li>白名单：<code>--test-coverage-include=&#39;src.mjs&#39;</code> → <code>all files</code> 只剩被测模块，输出 <code>95.00 / 90.91 / 83.33</code>，未覆盖行号直接标出 <code>11</code>。</li>
+<li>黑名单：<code>--test-coverage-exclude=&#39;**/test/**&#39;</code> 或 <code>--test-coverage-exclude=&#39;**/*.cjs&#39;</code>，实测排掉测试文件和预加载脚本后 <code>all files</code> 升到 <code>98.11</code>，剩下的差距来自测试文件自身。</li>
+</ol>
+<p>有个反直觉的点：<code>--test-coverage-exclude</code> <strong>不支持 <code>!</code> 取反语义</strong>，写 <code>--test-coverage-exclude=&#39;!**&#39;</code> 不会变成「只统计全部」，输出与不传时一模一样。所以想精确圈定范围，就用 <code>include</code> 白名单，别指望用排除表达式做反向选择。</p>
+<p><strong>卡阈值</strong>才是接入 CI 的关键：</p>
+<pre><code class="lang-bash">node --test --experimental-test-coverage --test-coverage-include=&#39;src.mjs&#39; --test-coverage-lines=100
+# # pass 3
+# # fail 0
+# # Error: 95.00% line coverage does not meet threshold of 100%.
+# 退出码 = 1
+</code></pre>
+<p>注意测试本身是「全绿」的，但进程仍以 1 退出，CI 就会红——这正是我们想要的闸门。对应的还有 <code>--test-coverage-branches</code>、<code>--test-coverage-functions</code>，选项名不用带 <code>experimental</code>。实践建议：第一次接 CI 先把 <code>lines</code> 门槛设成当前值（比如 80）再逐步往上加；分支覆盖在 Node 侧口径会比 Istanbul 松一点，别一上来就卡 90。</p>
+<h2 id="四、接-CI：reporter、分片与按名过滤"><a href="#四、接-CI：reporter、分片与按名过滤" class="headerlink" title="四、接-CI：reporter、分片与按名过滤"></a>四、接 CI：reporter、分片与按名过滤</h2>
+<p><strong>reporter</strong>：<code>--test-reporter=spec</code> 是默认的人读格式；要喂给 Jenkins/GitLab 就上 junit：</p>
+<pre><code class="lang-bash">node --test --test-reporter=junit --test-reporter-destination=junit.xml
+</code></pre>
+<p>实测生成的 XML 形如 <code>&lt;testcase name=&quot;clamp 边界&quot; time=&quot;0.000567&quot; classname=&quot;test&quot;/&gt;</code>，末尾还把 <code>tests/suites/pass/fail</code> 以注释形式写入。<code>--test-reporter-destination</code> 可以写多次，一个 reporter 对 stdout、另一个写文件。</p>
+<p><strong>分片</strong>：<code>--test-shard=1/2</code> 与 <code>--test-shard=2/2</code>。实测坑点在于<strong>分片粒度是文件</strong>：我这个项目只有一个测试文件，结果 <code>1/2</code> 跑了全部 3 个用例，<code>2/2</code> 跑了 <code>tests 0</code>。想让 CI 四个节点真正并行，前提是把测试拆成足够多的文件，而不是靠 shard 参数硬切用例。</p>
+<p><strong>按名过滤</strong>：<code>--test-name-pattern=&quot;clamp&quot;</code> 只跑名字命中的 1 个用例；配合 <code>test.only</code> 与 <code>--test-only</code> 可以本地只跑改动相关的那几条。提醒一句：过滤之后覆盖率只剩被跑到的部分，门槛会直接崩，CI 流水线里别把过滤和阈值检查串在一条命令上。</p>
+<h2 id="五、边界：什么时候老实上-Vitest"><a href="#五、边界：什么时候老实上-Vitest" class="headerlink" title="五、边界：什么时候老实上-Vitest"></a>五、边界：什么时候老实上 Vitest</h2>
+<p>内置 runner 能覆盖的是「Node 环境里的纯逻辑」——工具库、数据管道、SDK、CLI、BFF 服务、定时任务。它明确不擅长这些：</p>
+<ul>
+<li><strong>没有 DOM</strong>：组件渲染、事件、样式断言得自己接 jsdom/happy-dom，接完零依赖的优势也基本没了；</li>
+<li><strong>快照要手工养</strong>：<code>t.assert.snapshot()</code> 确实可用，但首次得跑 <code>node --test --test-update-snapshots</code> 生成同名 <code>.snapshot</code> 文件（实测生成 <code>exports[\</code>snap2 1`] = `&quot;hello&quot;``），之后才靠比对通过；没有自定义 serializer 和 inline snapshot，复杂对象得先自己序列化 stabilize；</li>
+<li><strong>转换链缺失</strong>：<code>paths</code> 别名、Vite 插件、SFC/JSX 编译，要么交给原生 TS 剥离，要么补 flag；</li>
+<li><strong>模块 mock 仍需显式开关</strong>：<code>--experimental-test-module-mocks</code> 至今还挂着 experimental 前缀；</li>
+<li><strong>覆盖率产物单一</strong>：只有终端文本表，没有 HTML / lcov 报表，团队想看行级高亮还得另配。</li>
+</ul>
+<p>所以比较务实的切法是「按层选工具」：纯函数与 Node 侧逻辑用 <code>node --test</code>，把 CI 镜像和依赖树瘦下来；组件层与端到端仍交给 Vitest/Playwright，别为了统一而把简单的东西搞重。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2>
+<p>一行命令 + 一个 <code>test</code> 目录就能跑起来的测试栈，最大的价值是让「给小模块补测试」的心理成本降到几乎为零。如果今天就要接进 CI，可以直接用这条：</p>
+<pre><code class="lang-bash">node --test --experimental-test-coverage \
+  --test-coverage-include=&#39;src/**&#39; \
+  --test-coverage-lines=80 \
+  --test-reporter=junit --test-reporter-destination=junit.xml
+</code></pre>
+<p>记住三个实测结论：覆盖率必须用 <code>include/exclude</code> 圈范围，否则统计的是整个进程；阈值不达标会让「测试全绿」的命令返回退出码 1；分片按文件切，不是按用例切。</p>
+<p>参考：Node.js 官方文档 Test runner（<a href="https://nodejs.org/api/test.html">https://nodejs.org/api/test.html</a>）。</p>
+
+    </div>
+
+    <div class="post-footer">   
+        <div>
+            
+                转载声明: 商业转载请联系作者获得授权,非商业转载请注明出处 © Wumingli
+            
+        </div>
+        <div>
+            
+                License: <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" target="_blank">
+知识共享署名-非商业性使用-禁止演绎 3.0 未本地化版本许可协议（CC BY-NC-ND 3.0）
+</a>
+            
+        </div>  
+    </div>
+</article>
+
+<div class="article-nav prev-next-wrap clearfix">
+    <a href="/2026/12/23/ai-metr-anthropic-agent-cheating-1223/" class="next-post btn btn-default">下一篇<i class="fa fa-angle-right fa-fw"></i></a>
+</div>
+                </main>
+                
+    <aside class="col-md-4 sidebar">
+        
+        
+    
+
+        
+        
+    
+
+
+        
+        
+    <div class="widget">
+        <h3 class="title">Categories</h3>
+        <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/css/"><i class="fa" aria-hidden="true">css</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/front-article/"><i class="fa" aria-hidden="true">front article</i></a><span class="category-list-count">7</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/html/"><i class="fa" aria-hidden="true">html</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/javascript/"><i class="fa" aria-hidden="true">javascript</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/personal/"><i class="fa" aria-hidden="true">personal</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link current" href="/categories/前端/"><i class="fa" aria-hidden="true">前端</i></a><span class="category-list-count">3</span></li></ul>
+    </div>
+
+
+        
+        
+    <div class="widget">
+      <h3 class="title">Archives</h3>
+        <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/12/"><i class="fa" aria-hidden="true">December 2017</i></a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/06/"><i class="fa" aria-hidden="true">June 2017</i></a><span class="archive-list-count">4</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/05/"><i class="fa" aria-hidden="true">May 2017</i></a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/04/"><i class="fa" aria-hidden="true">April 2017</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/02/"><i class="fa" aria-hidden="true">February 2017</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/11/"><i class="fa" aria-hidden="true">November 2016</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/09/"><i class="fa" aria-hidden="true">September 2016</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/07/"><i class="fa" aria-hidden="true">July 2016</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/06/"><i class="fa" aria-hidden="true">June 2016</i></a><span class="archive-list-count">1</span></li></ul>
+    </div>
+
+
+        
+        
+  <div class="widget">
+    <h3 class="title">Tag Cloud</h3>
+    <div class="content tag-cloud">
+        <a href="/tags/react/" style="font-size: 10px;">react</a>
+    </div>
+  </div>
+
+
+        
+        
+    <div class="widget">
+        <h3 class="title">Friends</h3>
+        <div class="content friends-link">
+        
+            <a href="http://www.shenliyang.com" class="fa" target="_blank">个人博客</a>
+        
+        </div>
+    </div>
+
+
+        
+    </aside>
+
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+    <div class="container">
+        <div class="row">
+        </div>
+    </div>
+</footer>
+
+
+
+
+
+
+    <div class="copyright">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12"> 
+                <span>Copyright &copy; 2017
+                </span> | 
+                <span>
+                    Powered by <a href="//hexo.io" class="copyright-links" target="_blank" rel="nofollow">Hexo</a>
+                </span> | 
+                <span>
+                    Theme by <a href="//github.com/shenliyang/hexo-theme-snippet.git" class="copyright-links" target="_blank" rel="nofollow">Snippet</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+  <script src="/assets/highlight.pack.js?rev=@@hash"></script>
+  <script>
+    hljs.configure({
+      tabReplace: '  ',
+      useBR: false
+    });
+    hljs.initHighlighting(); //初始化代码高亮 
+  </script>
+
+<script src="/js/app.js?rev=@@hash"></script>
+<style>
+.code pre br {
+    display: none;
+  }
+  td.code pre {
+    padding:10px;
+    background-color:#f0f0f0;
+  }
+  td.code pre span.hljs {
+    padding: 0.075em 0
+  }
+</style>
+
+</body>
+</html>
