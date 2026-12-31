@@ -1,0 +1,468 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <!--Setting-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <meta http-equiv="Cache-Control" content="no-siteapp">
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="format-detection" content="telephone=no,email=no,adress=no">
+    <meta name="browsermode" content="application">
+    <meta name="screen-orientation" content="portrait">
+    <link rel="dns-prefetch" href="http://wumingli.github.io">
+    <!--SEO-->
+
+
+
+<meta name="robots" content="all" />
+<meta name="google" content="all" />
+<meta name="googlebot" content="all" />
+<meta name="verify" content="all" />
+    <!--Title-->
+
+
+<title>滚动驱动动画进入 Baseline：进度怎么算、区间怎么设、哪儿会悄悄失效 | 武明礼个人博客</title>
+
+
+    <link rel="alternate" href="/atom.xml" title="武明礼个人博客" type="application/atom+xml">
+
+
+    <link rel="icon" href="/favicon.ico">
+
+    
+
+
+
+
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/default.min.css?rev=9.12.0">
+
+
+<link rel="stylesheet" href="//cdn.bootcss.com/bootstrap/3.3.4/css/bootstrap.min.css?rev=3.3.4">
+<link rel="stylesheet" href="//cdn.bootcss.com/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="/css/style.css?rev=@@hash">
+
+
+
+
+    
+    <div class="hide">
+    <script src="https://s4.cnzz.com/z_stat.php?id=1261768793&web_id=1263868967" language="JavaScript"></script>
+    </div>
+
+
+
+    
+    
+</head>
+
+
+<!--[if lte IE 8]>
+<style>
+    html{ font-size: 1em }
+</style>
+<![endif]-->
+<!--[if lte IE 9]>
+<div style="ie">你使用的浏览器版本过低，为了你更好的阅读体验，请更新浏览器的版本或者使用其他现代浏览器，比如Chrome、Firefox、Safari等。</div>
+<![endif]-->
+
+<body>
+    <header class="main-header">
+    <div class="main-header-box">
+        <a class="header-avatar" href="/" title="">
+            <img src="/img/avatar.jpg" alt="logo头像">
+        </a>
+        <div class="branding">
+        	<!--<h2 class="text-hide">Snippet主题,从未如此简单有趣</h2>-->
+            
+                 <img src="/img/branding.png" alt="Snippet 博客主题">  
+             
+    	</div>
+    </div>
+</header>
+    <nav class="main-navigation">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="navbar-header"><span class="nav-toggle-button collapsed" data-toggle="collapse" data-target="#main-menu" id="mnav">
+                    <span class="sr-only">Toggle navigation</span>
+                    <i class="fa fa-bars"></i>
+                    </span>
+                </div>
+                <div class="collapse navbar-collapse" id="main-menu">
+                    <ul class="menu">
+                        
+                            <li role="presentation"><a href="/"><i class="fa fa-fw "></i>首页</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/front-article/"><i class="fa fa-fw "></i>前端</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/css/"><i class="fa fa-fw "></i>样式</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/react/"><i class="fa fa-fw "></i>Reactjs</a>
+                            </li>
+                        
+                            <li role="presentation"><a href="/categories/personal/"><i class="fa fa-fw "></i>关于</a>
+                            </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+    <section class="content-wrap">
+        <div class="container">
+            <div class="row">
+                <main class="col-md-8 main-content m-post">
+                    <p id="process"></p>
+<article class="post">
+    <div class="post-head">
+        <h1 id="滚动驱动动画进入 Baseline：进度怎么算、区间怎么设、哪儿会悄悄失效">
+            
+            滚动驱动动画进入 Baseline：进度怎么算、区间怎么设、哪儿会悄悄失效
+            
+        </h1>
+        <div class="post-meta">
+    
+    
+    <span class="categories-meta fa-wrap">
+        <i class="fa fa-folder-open-o"></i>
+        <span>front article</span>
+    </span>
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-tags"></i>
+        <span class="tags-meta">
+            
+            前端  css  animation  web-platform
+            
+        </span>
+    </span>
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-clock-o"></i>
+        <span class="date-meta">2026/12/31</span>
+    </span>
+</div>
+
+            
+            
+    </div>
+    
+    <div class="post-body">
+        <h2 id="引言"><a href="#引言" class="headerlink" title="引言"></a>引言</h2>
+<p>「用滚动条当时钟」的 CSS 提案 2014 年就有了，十二年过去才真正三足鼎立：Chrome 115、Safari 26 之后，<strong>Firefox 159 于 2026 年 10 月 27 日默认开启</strong>，滚动驱动动画（Scroll-driven Animations）正式进入 Baseline Newly available。</p>
+<p>在这之前，「滚到一半淡入」只有两条路：<code>scroll</code> 事件 + <code>requestAnimationFrame</code> 里读 <code>scrollTop</code> 算进度——主线程越忙越抖；或者 <code>IntersectionObserver</code> 切 class——只有「进了 / 没进」两个状态，表达不了「跟着进度走」。</p>
+<p>滚动驱动动画的路子是把动画的时钟换掉：不再挂在 <code>DocumentTimeline</code> 上按秒走，而是拿滚动进度当 0% 到 100%。这篇文章里的数字都是量出来的：headless Chromium 149（Chrome 159 系内核）、800×600 视口，逐档改 <code>scrollTop</code> 再读 <code>getComputedStyle</code>。</p>
+<h2 id="一、两种时间轴"><a href="#一、两种时间轴" class="headerlink" title="一、两种时间轴"></a>一、两种时间轴</h2>
+<p><strong><code>scroll()</code>：把进度绑到某个滚动容器的偏移上。</strong></p>
+<pre><code class="lang-css">.reading-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #2563eb, #16a34a);
+  animation: progress linear both;
+  animation-timeline: scroll(root block);
+}
+
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+</code></pre>
+<p><code>scroll(&lt;scroller&gt; &lt;axis&gt;)</code> 里，scroller 取 <code>nearest</code>（默认，最近的可滚动祖先）、<code>root</code>（文档滚动条）或 <code>self</code>；axis 取 <code>block</code> / <code>inline</code> / <code>x</code> / <code>y</code>。进度公式只有一条：<code>scrollTop / (scrollHeight - clientHeight)</code>。拿一个 1204px 内容、200px 高的容器（最大可滚 1004px）实测：</p>
+<table>
+<thead>
+<tr>
+<th>scrollTop</th>
+<th>0</th>
+<th>251</th>
+<th>502</th>
+<th>753</th>
+<th>1004</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scaleX</td>
+<td>0</td>
+<td>0.25</td>
+<td>0.5</td>
+<td>0.75</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>分毫不差。</p>
+<p><strong><code>view()</code>：把进度绑到元素在滚动端口里的可见程度。</strong> 还没露头是 0，完全离开是 1。卡片入场、段落高亮都靠它：</p>
+<pre><code class="lang-css">.reveal {
+  animation: reveal linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 100%;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+</code></pre>
+<p>注意 <code>animation-range</code> 这一行不能省——省了就是另一个故事。</p>
+<h2 id="二、animation-range：默认值几乎总不是你要的"><a href="#二、animation-range：默认值几乎总不是你要的" class="headerlink" title="二、animation-range：默认值几乎总不是你要的"></a>二、animation-range：默认值几乎总不是你要的</h2>
+<p><code>view()</code> 不写 <code>animation-range</code> 时，默认区间是 <code>cover 0% → cover 100%</code>，也就是从「元素顶边刚碰到视口底边」到「元素底边离开视口顶边」。区间长度是 <strong>视口高度 + 元素高度</strong>，而不是元素自己。</p>
+<p>实测一个 50×50 的方块、600px 视口（区间长 650px）：</p>
+<table>
+<thead>
+<tr>
+<th>元素顶边 top</th>
+<th>600</th>
+<th>200</th>
+<th>50</th>
+<th>0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>opacity</td>
+<td>0</td>
+<td>0.615</td>
+<td>0.846</td>
+<td>0.923</td>
+</tr>
+</tbody>
+</table>
+<p><code>0.923 = 600 / 650</code>。元素都已经贴到屏幕顶端了，动画才走了 92%，剩下的要等它离开才演完。用它做进场淡入，用户看到的是磨磨蹭蹭一直在变的过程——「用了 view() 但节奏不对」多半就是这里。</p>
+<p>换成 <code>entry 0% → entry 100%</code>：区间从「顶边碰视口底」到「底边碰视口底」，<strong>长度恰好是这个元素自己的高度</strong>。同一个 50px 元素实测：</p>
+<table>
+<thead>
+<tr>
+<th>元素 top</th>
+<th>600</th>
+<th>590</th>
+<th>575</th>
+<th>560</th>
+<th>550</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>opacity</td>
+<td>0</td>
+<td>0.2</td>
+<td>0.5</td>
+<td>0.8</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>再压一半，<code>entry 0% entry 50%</code>：</p>
+<table>
+<thead>
+<tr>
+<th>元素 top</th>
+<th>600</th>
+<th>590</th>
+<th>585</th>
+<th>575</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>opacity</td>
+<td>0</td>
+<td>0.4</td>
+<td>0.6</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>区间只剩 25px（元素高度的一半），<code>10/25 = 0.4</code>、<code>15/25 = 0.6</code>。百分比是相对<strong>当前命名区间</strong>的，和 CSS 里其它百分比的直觉一致。</p>
+<p>四个可用的命名区间，语义和长度（元素高 h、视口高 v）分别是：</p>
+<ul>
+<li><code>cover</code>：从开始进入到完全离开，长度 v + h；</li>
+<li><code>entry</code>：从开始进入到完全进入，长度 h；</li>
+<li><code>contain</code>：从完全进入到开始离开，长度 v − h；</li>
+<li><code>exit</code>：从开始离开到完全离开，长度 h。</li>
+</ul>
+<p>起止还可以各取一个区间名，比如 <code>animation-range: entry 0% cover 40%</code>，意思是「入场那时走完四成就定格」。</p>
+<h2 id="三、三个「不报错但就是不动」的坑"><a href="#三、三个「不报错但就是不动」的坑" class="headerlink" title="三、三个「不报错但就是不动」的坑"></a>三、三个「不报错但就是不动」的坑</h2>
+<p><strong>坑 1：<code>animation</code> 简写会把 <code>animation-timeline</code> 冲掉。</strong></p>
+<pre><code class="lang-css">/* 错：第二行把 timeline 重置回 auto */
+.card {
+  animation-timeline: view();
+  animation: reveal linear both;
+}
+</code></pre>
+<p><code>animation-timeline</code> 在 <code>animation</code> 简写里是 reset-only 分量，简写一出现就清零。实测：这一对写法的最终 <code>scaleX</code> 是 1——动画落回默认的 <code>DocumentTimeline</code>，<code>animation-duration: auto</code> 按 0 秒算，配上 <code>both</code> 直接停在最后一帧；而顺序正确的那个，在同一个滚动位置拿到 0.486 的真实进度。修法只有两种：把 <code>animation-timeline</code> 写在 <code>animation</code> 后面，或者干脆别用简写。</p>
+<p><strong>坑 2：容器不溢出，时间轴是 inactive，但看起来一切正常。</strong></p>
+<p>拿一个 100px 高、内容也是 100px（<code>scrollHeight === clientHeight</code>）的容器当 <code>scroll()</code> 的时间轴，实测：元素自己的 <code>opacity: 0.5</code> 原样呈现，关键帧一帧都没应用。但 <code>getAnimations()</code> 照样返回 1 个动画，<code>timeline</code> 是 <code>ScrollTimeline</code>，<code>playState</code> 还是 <code>running</code>。所以别用「有没有动画对象」判断它有没有生效——先确认容器真的能滚。</p>
+<p><strong>坑 3：命名时间轴跑到作用域外，静默演完。</strong></p>
+<pre><code class="lang-css">.feed  { scroll-timeline-name: --feed; overflow-y: auto; }
+.badge { animation-timeline: --feed; } /* 若 .badge 不在 .feed 的祖先链上 */
+</code></pre>
+<p>把 <code>scroll-timeline-name</code> 定义在滚动容器里、动画元素写在容器外（兄弟或更上层），<code>--feed</code> 就解析不到。实测这个元素的动画 <code>timeline === null</code>、<code>duration</code> 为 0、<code>playState</code> 直接是 <code>finished</code>，<code>scaleX</code> 停在 1——和坑 1 一模一样的「0 秒演完」，控制台一条报错都没有。解法是给共同祖先加 <code>timeline-scope: --feed;</code>。实测加上之后 <code>timeline</code> 恢复成 <code>ScrollTimeline</code>，在 300px 可滚距离里滚到一半时拿到 0.5。</p>
+<h2 id="四、怎么降级才稳"><a href="#四、怎么降级才稳" class="headerlink" title="四、怎么降级才稳"></a>四、怎么降级才稳</h2>
+<pre><code class="lang-css">/* 基础样式就写成「已经是最终态」 */
+.reveal { opacity: 1; }
+
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none; }
+}
+</code></pre>
+<p>为什么不靠自动降级：在不支持 <code>animation-timeline</code> 的浏览器里，<code>animation: reveal linear both</code> 就是一段 0 秒的时间动画，配 <code>both</code> 会直接停在 <code>to</code> 帧——上面三个坑的实测数据已经证明这一点（<code>duration 0</code>、<code>playState finished</code>）。如果你的 <code>to</code> 帧正好是「显示出来」，碰巧没事；一旦动画方向相反（可见到隐藏、满到空），旧浏览器会直接停在错的状态。base 写终态、动画包进 <code>@supports</code>，是不需要猜的那种写法。</p>
+<p>另外两条经验：</p>
+<ul>
+<li><strong>只动 <code>transform</code> / <code>opacity</code>。</strong> 这类动画可以留在合成线程上跑，主线程忙也不掉帧；动 <code>width</code>、<code>height</code>、<code>top</code> 就回到主线程重新布局，等于白换。</li>
+<li><strong><code>prefers-reduced-motion</code> 一定要关。</strong> 滚动驱动的动画同样会让人不适，而用户没有别的开关可按。</li>
+</ul>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2>
+<p>滚动驱动动画适合「进度映射」类的效果：进度条、视差、入场淡入、滚动到某处的高亮。反过来，如果需求是「进入过一次就播完整的 1 秒动画，之后怎么滚都不管」，它并不合适——那是 <code>IntersectionObserver</code> + class 的活，或者 Chrome 146 起才出现的 <code>animation-trigger</code> / <code>timeline-trigger</code>（滚动触发动画，Firefox 与 Safari 尚未实现）。有回弹、拖拽、时间线编排的复杂动效，仍然交给 GSAP、Motion 这类库。</p>
+<p>Baseline 的节点：Chrome 115、Safari 26、Firefox 159（2026 年 10 月 27 日），Newly available 从 2026 年 10 月起算。「最新版都有」不等于「所有人都有」，存量用户里还混着老版本，用 <code>@supports</code> 把增强层隔开，成本一行，换来的是不用再修布局。</p>
+
+    </div>
+
+    <div class="post-footer">   
+        <div>
+            
+                转载声明: 商业转载请联系作者获得授权,非商业转载请注明出处 © Wumingli
+            
+        </div>
+        <div>
+            
+                License: <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" target="_blank">
+知识共享署名-非商业性使用-禁止演绎 3.0 未本地化版本许可协议（CC BY-NC-ND 3.0）
+</a>
+            
+        </div>  
+    </div>
+</article>
+
+<div class="article-nav prev-next-wrap clearfix">
+    <a href="/2026/12/31/ai-oracle-broadcom-jalapeno-loan-1231/" class="next-post btn btn-default">下一篇<i class="fa fa-angle-right fa-fw"></i></a>
+</div>
+                </main>
+                
+    <aside class="col-md-4 sidebar">
+        
+        
+    
+
+        
+        
+    
+
+
+        
+        
+    <div class="widget">
+        <h3 class="title">Categories</h3>
+        <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/css/"><i class="fa" aria-hidden="true">css</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/front-article/"><i class="fa" aria-hidden="true">front article</i></a><span class="category-list-count">7</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/html/"><i class="fa" aria-hidden="true">html</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/javascript/"><i class="fa" aria-hidden="true">javascript</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/personal/"><i class="fa" aria-hidden="true">personal</i></a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link current" href="/categories/前端/"><i class="fa" aria-hidden="true">前端</i></a><span class="category-list-count">3</span></li></ul>
+    </div>
+
+
+        
+        
+    <div class="widget">
+      <h3 class="title">Archives</h3>
+        <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/12/"><i class="fa" aria-hidden="true">December 2017</i></a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/06/"><i class="fa" aria-hidden="true">June 2017</i></a><span class="archive-list-count">4</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/05/"><i class="fa" aria-hidden="true">May 2017</i></a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/04/"><i class="fa" aria-hidden="true">April 2017</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/02/"><i class="fa" aria-hidden="true">February 2017</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/11/"><i class="fa" aria-hidden="true">November 2016</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/09/"><i class="fa" aria-hidden="true">September 2016</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/07/"><i class="fa" aria-hidden="true">July 2016</i></a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/06/"><i class="fa" aria-hidden="true">June 2016</i></a><span class="archive-list-count">1</span></li></ul>
+    </div>
+
+
+        
+        
+  <div class="widget">
+    <h3 class="title">Tag Cloud</h3>
+    <div class="content tag-cloud">
+        <a href="/tags/react/" style="font-size: 10px;">react</a>
+    </div>
+  </div>
+
+
+        
+        
+    <div class="widget">
+        <h3 class="title">Friends</h3>
+        <div class="content friends-link">
+        
+            <a href="http://www.shenliyang.com" class="fa" target="_blank">个人博客</a>
+        
+        </div>
+    </div>
+
+
+        
+    </aside>
+
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+    <div class="container">
+        <div class="row">
+        </div>
+    </div>
+</footer>
+
+
+
+
+
+
+    <div class="copyright">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12"> 
+                <span>Copyright &copy; 2017
+                </span> | 
+                <span>
+                    Powered by <a href="//hexo.io" class="copyright-links" target="_blank" rel="nofollow">Hexo</a>
+                </span> | 
+                <span>
+                    Theme by <a href="//github.com/shenliyang/hexo-theme-snippet.git" class="copyright-links" target="_blank" rel="nofollow">Snippet</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+  <script src="/assets/highlight.pack.js?rev=@@hash"></script>
+  <script>
+    hljs.configure({
+      tabReplace: '  ',
+      useBR: false
+    });
+    hljs.initHighlighting(); //初始化代码高亮 
+  </script>
+
+<script src="/js/app.js?rev=@@hash"></script>
+<style>
+.code pre br {
+    display: none;
+  }
+  td.code pre {
+    padding:10px;
+    background-color:#f0f0f0;
+  }
+  td.code pre span.hljs {
+    padding: 0.075em 0
+  }
+</style>
+
+</body>
+</html>
